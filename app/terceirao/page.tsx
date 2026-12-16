@@ -13,7 +13,7 @@ export const revalidate = 0;
 export const metadata: Metadata = {
   title: 'Camisetas & Kits para Terceirão e Formandos | Tenório Confecções',
   description:
-    'Camisetas 100% algodão penteado, moletons flanelados 320g, jaquetas college e kits completos para Terceirão e formandos. Arte gratuita, nomes individuais e entrega para todo o Brasil.',
+    'Camisetas 100% algodão penteado, moletons flanelados 320g, jaquetas college e kits completos para Terceirão e formandos. Amostra virtual, nomes individuais e entrega para todo o Brasil.',
   keywords: [
     'camiseta terceirao',
     'terceirao formandos',

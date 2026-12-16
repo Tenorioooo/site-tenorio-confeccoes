@@ -171,7 +171,7 @@ export default function AdminTerceiraoPage() {
         { label: 'Tecido', value: 'Algodão Nobre ou Moletom Felpado' },
         { label: 'Técnica', value: 'DTF Têxtil Ultra HD' },
       ],
-      bonuses: ['Amostra Virtual 3D grátis', 'Nomes individuais inclusos'],
+      bonuses: ['Amostra virtual', 'Nomes individuais inclusos'],
       whatsappText: 'Olá Tenório Confecções! Gostaria de um orçamento para o Novo Combo!',
     };
 
@@ -441,11 +441,10 @@ export default function AdminTerceiraoPage() {
               <div
                 key={combo.id}
                 onClick={() => setActiveComboId(combo.id)}
-                className={`group relative p-4 rounded-xl border text-left cursor-pointer transition-all flex flex-col justify-between ${
-                  isSelected
+                className={`group relative p-4 rounded-xl border text-left cursor-pointer transition-all flex flex-col justify-between ${isSelected
                     ? 'bg-slate-900 border-amber-500 ring-2 ring-amber-500/20 shadow-xl'
                     : 'bg-slate-900/60 border-slate-800 hover:border-slate-700 hover:bg-slate-900'
-                }`}
+                  }`}
               >
                 <div className="space-y-3">
                   <div className="relative aspect-video rounded-lg overflow-hidden bg-slate-950 border border-slate-800">
@@ -979,7 +978,7 @@ export default function AdminTerceiraoPage() {
                     value={bonus}
                     onChange={(e) => handleUpdateBonus(bIdx, e.target.value)}
                     className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-xs text-slate-200 focus:outline-none focus:border-amber-500"
-                    placeholder="Ex: Amostra Virtual 3D grátis antes da confecção"
+                    placeholder="Ex: Amostra virtual antes da confecção"
                   />
                   <button
                     type="button"

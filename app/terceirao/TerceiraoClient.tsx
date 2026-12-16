@@ -87,7 +87,7 @@ const FAQS = [
   },
   {
     q: 'E se a nossa turma ainda não tiver a arte ou o mascote pronto?',
-    a: 'Não precisa se preocupar! Nossa equipe de designers desenvolve a arte do zero sem custo adicional, a partir das referências da sala, e envia a amostra virtual 3D para vocês aprovarem no grupo do WhatsApp.',
+    a: 'Não precisa se preocupar! Nossa equipe de designers desenvolve a arte do zero a partir das referências da sala e envia a amostra virtual para vocês aprovarem no grupo do WhatsApp.',
   },
   {
     q: 'Quais tecidos e técnicas de estamparia vocês utilizam?',
@@ -120,9 +120,9 @@ const PILLARS = [
   },
   {
     icon: Palette,
-    title: 'Arte & Prévia 3D Gratuitas',
+    title: 'Amostra Virtual para Aprovação',
     description:
-      'Escolha um modelo ou crie do zero com nossos designers. Aprovação visual 3D antes de produzir.',
+      'Escolha um modelo ou crie do zero com nossos designers. Aprovação com amostra virtual antes de produzir.',
   },
   {
     icon: Users,
@@ -305,7 +305,7 @@ export default function TerceiraoClient({
                     <ul className="space-y-1.5 pt-1 text-xs font-medium text-[#334155]">
                       <li className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-[#283353] shrink-0" />
-                        Adaptação da arte e prévia 3D grátis
+                        Amostra virtual para aprovação antes de produzir
                       </li>
                       <li className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-[#283353] shrink-0" />
@@ -406,7 +406,7 @@ export default function TerceiraoClient({
 
               <p className="text-base sm:text-[17px] font-medium text-[#64748B] leading-[1.65] max-w-xl mx-auto lg:mx-0">
                 Transformamos as ideias da sua turma em camisetas, moletons e kits exclusivos com
-                qualidade premium, arte gratuita e pontualidade para celebrar o seu último ano escolar.
+                qualidade premium, amostra virtual e pontualidade para celebrar o seu último ano escolar.
               </p>
 
               {/* CTAs principais */}
@@ -435,7 +435,7 @@ export default function TerceiraoClient({
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 pt-3 text-xs sm:text-[13px] font-semibold text-[#475569]">
                 <span className="inline-flex items-center gap-1.5">
                   <Check className="w-4 h-4 text-[#283353] stroke-[3]" />
-                  Arte e prévia 3D grátis
+                  Amostra virtual
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Check className="w-4 h-4 text-[#283353] stroke-[3]" />
@@ -1018,11 +1018,11 @@ export default function TerceiraoClient({
             {/* CTA Final Verde WhatsApp */}
             <div className="mt-10 sm:mt-12 text-center space-y-3">
               <p className="text-sm font-semibold text-[#64748B]">
-                Ficou com alguma dúvida ou já quer receber a amostra 3D da sua sala?
+                Ficou com alguma dúvida ou já quer receber a amostra virtual da sua sala?
               </p>
               <a
                 href={buildWhatsAppUrl(
-                  'Olá Tenório Confecções! Vi a página de Terceirão e quero solicitar um orçamento e amostra 3D para a minha turma!'
+                  'Olá Tenório Confecções! Vi a página de Terceirão e quero solicitar um orçamento e amostra virtual para a minha turma!'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

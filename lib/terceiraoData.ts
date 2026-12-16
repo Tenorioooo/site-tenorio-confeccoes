@@ -53,7 +53,7 @@ export const DEFAULT_COMBOS: ComboData[] = [
       'Caneca de Alumínio 500ml com tirante acetinado 40mm',
       'Bandeirão Gigante da Turma (Oxford/Cetim com ilhós)',
       'Nome e número individual de cada aluno sem custo extra',
-      'Amostra Virtual 3D grátis para aprovação no grupo da sala',
+      'Amostra virtual para aprovação no grupo da sala',
     ],
     detailedItems: [
       {
@@ -112,7 +112,7 @@ export const DEFAULT_COMBOS: ComboData[] = [
       { label: 'Grade de Tamanhos', value: 'PP, P, M, G, GG, XGG e Modelos Especiais' },
     ],
     bonuses: [
-      'Amostra Virtual 3D interativa antes da confecção',
+      'Amostra virtual antes da confecção',
       'Cada peça dobrada e etiquetada com o nome do respectivo aluno',
       'Ajustes ilimitados na arte até aprovação unânime da comissão',
       'Kit de adesivos holográficos da turma como brinde',
@@ -260,7 +260,7 @@ export const DEFAULT_COMBOS: ComboData[] = [
     ],
     bonuses: [
       'Arte das costas com a lista de nomes diagramada profissionalmente',
-      'Amostra virtual 3D para você ver como fica antes de produzir',
+      'Amostra virtual para você ver como fica antes de produzir',
       'Tabela de tamanhos precisa para os alunos experimentarem',
     ],
     whatsappText:
