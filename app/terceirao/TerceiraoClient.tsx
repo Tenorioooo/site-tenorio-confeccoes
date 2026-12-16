@@ -348,7 +348,7 @@ export default function TerceiraoClient({
       <section className="relative bg-white pt-6 pb-16 sm:pt-8 sm:pb-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           {/* Topo mínimo sem menu (foco total em conversão) */}
-          <div className="flex items-center justify-between gap-4 mb-10 sm:mb-14">
+          <div className="flex items-center justify-between gap-4 mb-4 sm:mb-10 lg:mb-14">
             <Link
               href="/"
               className="inline-flex items-center gap-3 group"
@@ -380,14 +380,14 @@ export default function TerceiraoClient({
           </div>
 
           {/* Grid Hero 2 colunas */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-            {/* Coluna Esquerda */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
+            {/* Coluna Esquerda (abaixo da imagem no mobile, esquerda no desktop) */}
             <motion.div
               initial="hidden"
               animate="visible"
               variants={fadeUp}
               transition={{ duration: 0.45 }}
-              className="lg:col-span-6 space-y-6 text-center lg:text-left"
+              className="order-2 lg:order-1 lg:col-span-6 space-y-6 text-center lg:text-left"
             >
               <p className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.24em] text-[#283353]">
                 CAMISETA &amp; KITS DE FORMANDOS TERCEIRÃO
@@ -448,72 +448,32 @@ export default function TerceiraoClient({
               </div>
             </motion.div>
 
-            {/* Coluna Direita — Composição Pop-Editorial com Moldura & Stickers */}
+            {/* Coluna Direita — Arte Hero Editorial (topo no mobile, direita no desktop) */}
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="lg:col-span-6 relative flex justify-center lg:justify-end"
+              className="order-1 lg:order-2 lg:col-span-6 relative flex justify-center lg:justify-end"
             >
-              <div className="relative w-full max-w-[520px] pt-4 pb-6 px-3 sm:px-5">
-                {/* Moldura amarela inclinada de fundo (assinatura editorial jovem) */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-4 top-6 bottom-4 bg-[#FFC300] rounded-[32px] border-2 border-[#283353] rotate-2"
-                />
-
-                {/* Sparkle SVG decorativo topo-esquerdo */}
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 36 36"
-                  className="hidden sm:block absolute -top-1 left-0 w-9 h-9 text-[#283353] z-20"
-                  fill="currentColor"
-                >
-                  <path d="M18 0C19.5 11.5 24.5 16.5 36 18C24.5 19.5 19.5 24.5 18 36C16.5 24.5 11.5 19.5 0 18C11.5 16.5 16.5 11.5 18 0Z" />
-                </svg>
-
-                {/* Card principal da foto */}
-                <div
-                  onClick={() =>
-                    setSelectedPhoto({
-                      src: '/images/terceirao/hero-students.jpg',
-                      alt: 'Turma de Terceirão com uniformes personalizados Tenório Confecções',
-                    })
-                  }
-                  className="relative z-10 rounded-[28px] overflow-hidden border-[3px] border-[#283353] bg-white shadow-[0_24px_50px_-20px_rgba(40,51,83,0.35)] cursor-pointer group"
-                >
-                  <div className="relative aspect-[4/3] sm:aspect-[5/4] w-full">
-                    <Image
-                      src="/images/terceirao/hero-students.jpg"
-                      alt="Turma de Terceirão vestindo kits personalizados da Tenório Confecções"
-                      fill
-                      className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 520px"
-                    />
-                  </div>
-                </div>
-
-                {/* Sticker estilo adesivo jovem (canto superior direito) */}
-                <div className="absolute top-0 right-0 sm:-right-2 z-20 -rotate-6 bg-[#FFC300] text-[#0F172A] border-2 border-[#283353] rounded-full px-4 py-2 shadow-md">
-                  <span className="block text-[11px] sm:text-xs font-extrabold tracking-widest uppercase">
-                    TERCEIRÃO • 2026
-                  </span>
-                </div>
-
-                {/* Selo flutuante de prova social (canto inferior esquerdo) */}
-                <div className="absolute bottom-1 left-0 sm:-left-3 z-20 bg-white border-2 border-[#283353] rounded-2xl px-4 py-2.5 shadow-lg flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#283353] text-[#FFC300] flex items-center justify-center shrink-0">
-                    <Star className="w-5 h-5 fill-[#FFC300]" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-extrabold text-[#0F172A] leading-none">
-                      {avgRating} de 5.0
-                    </div>
-                    <div className="text-[11px] font-semibold text-[#64748B] mt-0.5">
-                      +150 turmas vestidas
-                    </div>
-                  </div>
+              <div
+                onClick={() =>
+                  setSelectedPhoto({
+                    src: '/images/terceirao/hero-terceirao-2026.jpg',
+                    alt: 'Camiseta personalizada Terceirão 2026 Tenório Confecções',
+                  })
+                }
+                className="relative w-full max-w-[520px] sm:max-w-[580px] lg:max-w-[680px] -my-6 sm:-my-8 cursor-pointer group overflow-visible"
+              >
+                <div className="relative aspect-[3/4] w-full">
+                  <Image
+                    src="/images/terceirao/hero-terceirao-2026.jpg"
+                    alt="Camiseta personalizada Terceirão 2026 Tenório Confecções"
+                    fill
+                    unoptimized
+                    className="object-contain scale-[1.16] group-hover:scale-[1.19] transition-transform duration-500"
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 680px"
+                  />
                 </div>
               </div>
             </motion.div>
@@ -587,8 +547,8 @@ export default function TerceiraoClient({
                       setVisiblePrintsCount(12);
                     }}
                     className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 ${isActive
-                        ? 'bg-[#283353] text-white shadow-sm'
-                        : 'bg-[#F4F5F7] text-[#475569] hover:bg-[#E5E7EB] hover:text-[#0F172A]'
+                      ? 'bg-[#283353] text-white shadow-sm'
+                      : 'bg-[#F4F5F7] text-[#475569] hover:bg-[#E5E7EB] hover:text-[#0F172A]'
                       }`}
                   >
                     {cat}
@@ -727,8 +687,8 @@ export default function TerceiraoClient({
                 <div
                   key={combo.id}
                   className={`bg-white rounded-[28px] overflow-hidden transition-all duration-300 flex flex-col justify-between ${combo.popular
-                      ? 'border-2 border-[#FFC300] shadow-[0_20px_50px_-20px_rgba(40,51,83,0.22)] ring-1 ring-[#FFC300]/40'
-                      : 'border border-[#E5E7EB] shadow-[0_12px_32px_-18px_rgba(40,51,83,0.16)] hover:shadow-[0_18px_40px_-18px_rgba(40,51,83,0.24)]'
+                    ? 'border-2 border-[#FFC300] shadow-[0_20px_50px_-20px_rgba(40,51,83,0.22)] ring-1 ring-[#FFC300]/40'
+                    : 'border border-[#E5E7EB] shadow-[0_12px_32px_-18px_rgba(40,51,83,0.16)] hover:shadow-[0_18px_40px_-18px_rgba(40,51,83,0.24)]'
                     }`}
                 >
                   <div>
@@ -885,8 +845,8 @@ export default function TerceiraoClient({
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`w-full inline-flex items-center justify-center gap-2.5 font-bold text-[15px] px-6 py-4 rounded-xl transition-all duration-300 ${combo.popular
-                          ? 'bg-[#FFC300] hover:bg-[#EBB300] text-[#0F172A] shadow-sm'
-                          : 'bg-[#283353] hover:bg-[#1C253D] text-white'
+                        ? 'bg-[#FFC300] hover:bg-[#EBB300] text-[#0F172A] shadow-sm'
+                        : 'bg-[#283353] hover:bg-[#1C253D] text-white'
                         }`}
                     >
                       <MessageCircle className="w-4 h-4" />
@@ -1027,8 +987,8 @@ export default function TerceiraoClient({
                       <span>{faq.q}</span>
                       <span
                         className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${isOpen
-                            ? 'bg-[#283353] text-white rotate-45'
-                            : 'bg-white text-[#0F172A]'
+                          ? 'bg-[#283353] text-white rotate-45'
+                          : 'bg-white text-[#0F172A]'
                           }`}
                       >
                         <Plus className="w-4 h-4 stroke-[2.5]" />
