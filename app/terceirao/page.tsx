@@ -47,7 +47,19 @@ export default async function TerceiraoPage() {
   try {
     const [dbPrints, dbTestimonials, dbSettings] = await Promise.all([
       prisma.print.findMany({
-        where: { active: true },
+        where: {
+          active: true,
+          categories: {
+            some: {
+              category: {
+                name: {
+                  contains: 'uniforme',
+                  mode: 'insensitive',
+                },
+              },
+            },
+          },
+        },
         include: {
           categories: {
             include: { category: true },

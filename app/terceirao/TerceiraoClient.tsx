@@ -162,13 +162,6 @@ export default function TerceiraoClient({
     return (sum / testimonials.length).toFixed(1);
   }, [testimonials]);
 
-  const printCategories = useMemo(() => {
-    const set = new Set<string>();
-    initialPrints.forEach((p) => p.categories.forEach((c) => set.add(c)));
-    return Array.from(set);
-  }, [initialPrints]);
-
-  const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
   const [visiblePrintsCount, setVisiblePrintsCount] = useState<number>(12);
   const [selectedPrint, setSelectedPrint] = useState<TerceiraoPrintItem | null>(null);
   const [expandedComboId, setExpandedComboId] = useState<string | null>(null);
@@ -176,13 +169,8 @@ export default function TerceiraoClient({
   const [visibleTestimonialsCount, setVisibleTestimonialsCount] = useState<number>(6);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const filteredPrints = useMemo(() => {
-    if (selectedCategory === 'Todos') return initialPrints;
-    return initialPrints.filter((p) => p.categories.includes(selectedCategory));
-  }, [initialPrints, selectedCategory]);
-
-  const visiblePrints = filteredPrints.slice(0, visiblePrintsCount);
-  const hasMorePrints = visiblePrintsCount < filteredPrints.length;
+  const visiblePrints = initialPrints.slice(0, visiblePrintsCount);
+  const hasMorePrints = visiblePrintsCount < initialPrints.length;
 
   const visibleTestimonials = testimonials.slice(0, visibleTestimonialsCount);
   const hasMoreTestimonials = visibleTestimonialsCount < testimonials.length;
@@ -533,30 +521,6 @@ export default function TerceiraoClient({
               Todos os modelos podem ser personalizados com as cores, mascote e ideias da sua turma.
             </p>
           </div>
-
-          {/* Filtros de categoria (quando existem categorias no painel) */}
-          {printCategories.length > 1 && (
-            <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
-              {['Todos', ...printCategories].map((cat) => {
-                const isActive = selectedCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    onClick={() => {
-                      setSelectedCategory(cat);
-                      setVisiblePrintsCount(12);
-                    }}
-                    className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 ${isActive
-                      ? 'bg-[#283353] text-white shadow-sm'
-                      : 'bg-[#F4F5F7] text-[#475569] hover:bg-[#E5E7EB] hover:text-[#0F172A]'
-                      }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
-          )}
 
           {/* Grade 4 colunas limpa estilo streetwear */}
           {visiblePrints.length > 0 ? (
