@@ -359,7 +359,7 @@ export default function TerceiraoClient({
                   src={logoUrl}
                   alt="Tenório Confecções"
                   fill
-                  className="object-contain object-left"
+                  className="object-contain object-left brightness-0"
                   priority
                   sizes="180px"
                 />
