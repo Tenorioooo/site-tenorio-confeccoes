@@ -1,3 +1,86 @@
+export interface TerceiraoProductItem {
+  id: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  image: string;
+  highlights: string[];
+  ctaLabel: string;
+  whatsappText: string;
+  active?: boolean;
+}
+
+export const DEFAULT_TERCEIRAO_ITEMS: TerceiraoProductItem[] = [
+  {
+    id: 'moletom',
+    eyebrow: 'CONFORTO & ALTA GRAMATURA',
+    title: 'Moletom Canguru Flanelado',
+    description:
+      'Moletom 3 cabos 320g super encorpado, quentinho e com capuz forrado. Todos os modelos de camiseta do catálogo também podem ir no moletom, com nome individual na manga e a lista da turma nas costas.',
+    image: '/images/terceirao/combo-moletom.jpg',
+    highlights: [
+      'Tecido 3 cabos 320g/m² felpado (não encolhe e não deforma)',
+      'Estampa DTF Ultra HD que não descasca após lavagens',
+      'Nome individual na manga + lista completa da sala nas costas',
+    ],
+    ctaLabel: 'Quero incluir o Moletom',
+    whatsappText:
+      'Olá Tenório Confecções! Quero adicionar o *Moletom Canguru Flanelado* no pedido da minha turma de Terceirão!',
+    active: true,
+  },
+  {
+    id: 'caneca-tirante',
+    eyebrow: 'EVENTOS, TROTE & INTERCLASSES',
+    title: 'Caneca 500ml + Tirante Personalizado',
+    description:
+      'O acessório indispensável para churrascos, jogos escolares, passeios e fotos oficiais. Caneca em alumínio 500ml acompanhada de tirante acetinado largo com mosquetão metálico reforçado.',
+    image: '/images/terceirao/combo-essencial.jpg',
+    highlights: [
+      'Caneca em alumínio 500ml com pintura eletrostática resistente',
+      'Tirante acetinado 40mm estampado frente e verso',
+      'Personalizada com a mesma identidade visual da camiseta',
+    ],
+    ctaLabel: 'Quero incluir Caneca + Tirante',
+    whatsappText:
+      'Olá Tenório Confecções! Quero adicionar *Caneca 500ml + Tirante* no pedido da minha turma de Terceirão!',
+    active: true,
+  },
+  {
+    id: 'jaqueta-college',
+    eyebrow: 'ESTILO COLEGIAL AMERICANO',
+    title: 'Jaqueta College Varsity',
+    description:
+      'O visual mais marcante e exclusivo do último ano. Corpo em moletom pesado 340g, mangas contrastantes, botões de pressão metálicos, brasão da turma e nome individual no peito.',
+    image: '/images/terceirao/combo-college.jpg',
+    highlights: [
+      'Corpo encorpado 340g com mangas em tom contrastante',
+      'Gola, punhos e barra em malha canelada listrada',
+      'Brasão da escola e nome individual em alta definição',
+    ],
+    ctaLabel: 'Quero incluir a Jaqueta College',
+    whatsappText:
+      'Olá Tenório Confecções! Quero adicionar a *Jaqueta College Varsity* no pedido da minha turma de Terceirão!',
+    active: true,
+  },
+  {
+    id: 'bandeirao',
+    eyebrow: 'PARA AS FOTOS OFICIAIS DA SALA',
+    title: 'Bandeirão Oficial da Turma',
+    description:
+      'Destaque a sua sala no pátio, no trote, nos jogos e nas fotos de formatura com um bandeirão panorâmico exclusivo em tecido de alto brilho, costura reforçada e ilhós metálicos.',
+    image: '/images/terceirao/combo-gold.jpg',
+    highlights: [
+      'Tecido Oxford ou Cetim com cores vivas em sublimação total',
+      'Acabamento com costura dupla reforçada nas bordas',
+      'Ilhós metálicos nas pontas para facilitar fixação e fotos',
+    ],
+    ctaLabel: 'Quero incluir o Bandeirão',
+    whatsappText:
+      'Olá Tenório Confecções! Quero adicionar o *Bandeirão Oficial da Turma* no pedido do nosso Terceirão!',
+    active: true,
+  },
+];
+
 export interface ComboItemDetail {
   name: string;
   badge?: string;

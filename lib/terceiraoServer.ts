@@ -1,5 +1,10 @@
 import { prisma } from './db';
-import { DEFAULT_COMBOS, ComboData } from './terceiraoData';
+import {
+  DEFAULT_COMBOS,
+  ComboData,
+  DEFAULT_TERCEIRAO_ITEMS,
+  TerceiraoProductItem,
+} from './terceiraoData';
 
 export async function getTerceiraoCombos(): Promise<ComboData[]> {
   try {
@@ -18,4 +23,23 @@ export async function getTerceiraoCombos(): Promise<ComboData[]> {
   }
 
   return DEFAULT_COMBOS;
+}
+
+export async function getTerceiraoItems(): Promise<TerceiraoProductItem[]> {
+  try {
+    const setting = await prisma.siteSetting.findUnique({
+      where: { key: 'terceirao_items' },
+    });
+
+    if (setting?.value) {
+      const parsed = JSON.parse(setting.value);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
+    }
+  } catch (error) {
+    console.error('Erro ao buscar itens do Terceirão do banco:', error);
+  }
+
+  return DEFAULT_TERCEIRAO_ITEMS;
 }

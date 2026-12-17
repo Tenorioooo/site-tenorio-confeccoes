@@ -4,7 +4,7 @@ import TerceiraoClient, {
   TerceiraoPrintItem,
   TerceiraoTestimonialItem,
 } from './TerceiraoClient';
-import { getTerceiraoCombos } from '@/lib/terceiraoServer';
+import { getTerceiraoItems } from '@/lib/terceiraoServer';
 import { prisma } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -37,7 +37,7 @@ function isTerceiraoRelated(print: { name: string; categories: string[] }): bool
 }
 
 export default async function TerceiraoPage() {
-  const combos = await getTerceiraoCombos();
+  const items = await getTerceiraoItems();
 
   let prints: TerceiraoPrintItem[] = [];
   let testimonials: TerceiraoTestimonialItem[] = [];
@@ -121,7 +121,7 @@ export default async function TerceiraoPage() {
 
   return (
     <TerceiraoClient
-      initialCombos={combos}
+      initialItems={items}
       initialPrints={prints}
       initialTestimonials={testimonials}
       logoUrl={logoUrl}

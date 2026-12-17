@@ -21,7 +21,10 @@ import {
   Heart,
   Shirt,
 } from 'lucide-react';
-import { ComboData } from '@/lib/terceiraoData';
+import {
+  DEFAULT_TERCEIRAO_ITEMS,
+  TerceiraoProductItem,
+} from '@/lib/terceiraoData';
 
 export interface TerceiraoPrintItem {
   id: string;
@@ -42,7 +45,7 @@ export interface TerceiraoTestimonialItem {
 }
 
 interface TerceiraoClientProps {
-  initialCombos?: ComboData[];
+  initialItems?: TerceiraoProductItem[];
   initialPrints?: TerceiraoPrintItem[];
   initialTestimonials?: TerceiraoTestimonialItem[];
   logoUrl?: string;
@@ -135,88 +138,24 @@ const PILLARS = [
   },
 ];
 
-const KIT_ITEMS = [
-  {
-    id: 'moletom',
-    eyebrow: 'CONFORTO & ALTA GRAMATURA',
-    title: 'Moletom Canguru Flanelado',
-    description:
-      'Moletom 3 cabos 320g super encorpado, quentinho e com capuz forrado. Todos os modelos de camiseta do catálogo também podem ir no moletom, com nome individual na manga e a lista da turma nas costas.',
-    image: '/images/terceirao/combo-moletom.jpg',
-    imageAlt: 'Moletom Canguru Flanelado personalizado para Terceirão',
-    highlights: [
-      'Tecido 3 cabos 320g/m² felpado (não encolhe e não deforma)',
-      'Estampa DTF Ultra HD que não descasca após lavagens',
-      'Nome individual na manga + lista completa da sala nas costas',
-    ],
-    ctaLabel: 'Quero incluir o Moletom',
-    whatsappText:
-      'Olá Tenório Confecções! Quero adicionar o *Moletom Canguru Flanelado* no pedido da minha turma de Terceirão!',
-  },
-  {
-    id: 'caneca-tirante',
-    eyebrow: 'EVENTOS, TROTE & INTERCLASSES',
-    title: 'Caneca 500ml + Tirante Personalizado',
-    description:
-      'O acessório indispensável para churrascos, jogos escolares, passeios e fotos oficiais. Caneca em alumínio 500ml acompanhada de tirante acetinado largo com mosquetão metálico reforçado.',
-    image: '/images/terceirao/combo-essencial.jpg',
-    imageAlt: 'Caneca personalizada com tirante acetinado para formandos',
-    highlights: [
-      'Caneca em alumínio 500ml com pintura eletrostática resistente',
-      'Tirante acetinado 40mm estampado frente e verso',
-      'Personalizada com a mesma identidade visual da camiseta',
-    ],
-    ctaLabel: 'Quero incluir Caneca + Tirante',
-    whatsappText:
-      'Olá Tenório Confecções! Quero adicionar *Caneca 500ml + Tirante* no pedido da minha turma de Terceirão!',
-  },
-  {
-    id: 'jaqueta-college',
-    eyebrow: 'ESTILO COLEGIAL AMERICANO',
-    title: 'Jaqueta College Varsity',
-    description:
-      'O visual mais marcante e exclusivo do último ano. Corpo em moletom pesado 340g, mangas contrastantes, botões de pressão metálicos, brasão da turma e nome individual no peito.',
-    image: '/images/terceirao/combo-college.jpg',
-    imageAlt: 'Jaqueta College Varsity personalizada para Terceirão',
-    highlights: [
-      'Corpo encorpado 340g com mangas em tom contrastante',
-      'Gola, punhos e barra em malha canelada listrada',
-      'Brasão da escola e nome individual em alta definição',
-    ],
-    ctaLabel: 'Quero incluir a Jaqueta College',
-    whatsappText:
-      'Olá Tenório Confecções! Quero adicionar a *Jaqueta College Varsity* no pedido da minha turma de Terceirão!',
-  },
-  {
-    id: 'bandeirao',
-    eyebrow: 'PARA AS FOTOS OFICIAIS DA SALA',
-    title: 'Bandeirão Oficial da Turma',
-    description:
-      'Destaque a sua sala no pátio, no trote, nos jogos e nas fotos de formatura com um bandeirão panorâmico exclusivo em tecido de alto brilho, costura reforçada e ilhós metálicos.',
-    image: '/images/terceirao/combo-gold.jpg',
-    imageAlt: 'Bandeirão oficial e itens personalizados para Terceirão',
-    highlights: [
-      'Tecido Oxford ou Cetim com cores vivas em sublimação total',
-      'Acabamento com costura dupla reforçada nas bordas',
-      'Ilhós metálicos nas pontas para facilitar fixação e fotos',
-    ],
-    ctaLabel: 'Quero incluir o Bandeirão',
-    whatsappText:
-      'Olá Tenório Confecções! Quero adicionar o *Bandeirão Oficial da Turma* no pedido do nosso Terceirão!',
-  },
-];
-
 const fadeUp = {
   hidden: { opacity: 0, y: 18 },
   visible: { opacity: 1, y: 0 },
 };
 
 export default function TerceiraoClient({
+  initialItems,
   initialPrints = [],
   initialTestimonials = [],
   logoUrl = '/logo/LOGO2 - TENÓRIO CONFECÇÕES.png',
   whatsappNumber = '5518991795656',
 }: TerceiraoClientProps) {
+  const activeItems = useMemo(() => {
+    const source =
+      initialItems && initialItems.length > 0 ? initialItems : DEFAULT_TERCEIRAO_ITEMS;
+    return source.filter((item) => item.active !== false);
+  }, [initialItems]);
+
   const testimonials =
     initialTestimonials.length > 0 ? initialTestimonials : FALLBACK_TESTIMONIALS;
 
@@ -694,7 +633,7 @@ export default function TerceiraoClient({
 
           {/* Fileiras alternadas (Zig-Zag): Imagem — Texto / Texto — Imagem */}
           <div className="space-y-16 sm:space-y-24">
-            {KIT_ITEMS.map((item, idx) => {
+            {activeItems.map((item, idx) => {
               const isReversed = idx % 2 === 1;
               return (
                 <motion.div
@@ -713,14 +652,14 @@ export default function TerceiraoClient({
                   >
                     <div
                       onClick={() =>
-                        setSelectedPhoto({ src: item.image, alt: item.imageAlt })
+                        setSelectedPhoto({ src: item.image, alt: item.title })
                       }
                       className="relative rounded-[28px] overflow-hidden bg-white border border-[#E5E7EB] shadow-[0_20px_50px_-24px_rgba(40,51,83,0.28)] cursor-pointer group"
                     >
                       <div className="relative aspect-[4/3] w-full">
                         <Image
                           src={item.image}
-                          alt={item.imageAlt}
+                          alt={item.title}
                           fill
                           className="object-cover group-hover:scale-105 transition-transform duration-500"
                           sizes="(max-width: 1024px) 100vw, 580px"
