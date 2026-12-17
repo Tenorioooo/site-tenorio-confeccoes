@@ -219,6 +219,7 @@ export default function TerceiraoClient({
                   src={selectedPhoto.src}
                   alt={selectedPhoto.alt}
                   fill
+                  unoptimized={selectedPhoto.src.startsWith('data:')}
                   className="object-contain"
                   sizes="100vw"
                   priority
@@ -661,6 +662,7 @@ export default function TerceiraoClient({
                           src={item.image}
                           alt={item.title}
                           fill
+                          unoptimized={item.image?.startsWith('data:')}
                           className="object-cover group-hover:scale-105 transition-transform duration-500"
                           sizes="(max-width: 1024px) 100vw, 580px"
                         />

@@ -27,6 +27,85 @@ import {
   TerceiraoProductItem,
 } from '@/lib/terceiraoData';
 
+async function compressImageFile(file: File): Promise<File> {
+  if (!file.type.startsWith('image/') || file.type === 'image/svg+xml' || file.type === 'image/gif') {
+    return file;
+  }
+
+  return new Promise((resolve) => {
+    const img = new window.Image();
+    const objectUrl = URL.createObjectURL(file);
+
+    img.onload = () => {
+      try {
+        URL.revokeObjectURL(objectUrl);
+        const MAX_DIM = 1400;
+        let { width, height } = img;
+
+        if (width > MAX_DIM || height > MAX_DIM) {
+          if (width >= height) {
+            height = Math.round((height * MAX_DIM) / width);
+            width = MAX_DIM;
+          } else {
+            width = Math.round((width * MAX_DIM) / height);
+            height = MAX_DIM;
+          }
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve(file);
+          return;
+        }
+
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob(
+          (blob) => {
+            if (!blob || blob.size >= file.size) {
+              resolve(file);
+              return;
+            }
+            const baseName = file.name.replace(/\.[^/.]+$/, '') || 'produto';
+            resolve(new File([blob], `${baseName}.webp`, { type: 'image/webp' }));
+          },
+          'image/webp',
+          0.82
+        );
+      } catch {
+        resolve(file);
+      }
+    };
+
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      resolve(file);
+    };
+
+    img.src = objectUrl;
+  });
+}
+
+async function parseErrorMessage(res: Response, fallback: string): Promise<string> {
+  if (res.status === 413) {
+    return 'As imagens ficaram muito pesadas para salvar de uma vez. Tente reenviar a foto (agora ela é otimizada automaticamente).';
+  }
+  try {
+    const text = await res.text();
+    if (!text) return `${fallback} (HTTP ${res.status})`;
+    try {
+      const json = JSON.parse(text);
+      return json.error || json.message || `${fallback} (HTTP ${res.status})`;
+    } catch {
+      return `${fallback} (HTTP ${res.status})`;
+    }
+  } catch {
+    return `${fallback} (HTTP ${res.status})`;
+  }
+}
+
 export default function AdminTerceiraoPage() {
   const [items, setItems] = useState<TerceiraoProductItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -87,11 +166,11 @@ export default function AdminTerceiraoPage() {
       if (res.ok) {
         toast.success('Produtos do Terceirão salvos e atualizados no site!');
       } else {
-        const err = await res.json();
-        toast.error('Erro ao salvar: ' + (err.error || 'Erro desconhecido'));
+        const errMsg = await parseErrorMessage(res, 'Erro ao salvar');
+        toast.error(errMsg);
       }
-    } catch {
-      toast.error('Erro de conexão ao salvar alterações.');
+    } catch (e: any) {
+      toast.error('Erro de conexão ao salvar alterações: ' + (e?.message || 'verifique sua internet'));
     } finally {
       setSaving(false);
     }
@@ -199,11 +278,13 @@ export default function AdminTerceiraoPage() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const formData = new FormData();
-    formData.append('file', file);
-
     setUploadingImage(true);
     try {
+      const optimizedFile = await compressImageFile(file);
+      const formData = new FormData();
+      formData.append('file', optimizedFile);
+      formData.append('folder', 'terceirao');
+
       const res = await fetch('/api/upload', {
         method: 'POST',
         body: formData,
@@ -212,10 +293,10 @@ export default function AdminTerceiraoPage() {
       if (res.ok) {
         const data = await res.json();
         updateActiveItem({ image: data.url });
-        toast.success('Foto enviada! Clique em Salvar para publicar.');
+        toast.success('Foto otimizada e enviada! Clique em Salvar para publicar.');
       } else {
-        const err = await res.json();
-        toast.error('Erro no upload: ' + (err.error || 'Falha ao enviar arquivo'));
+        const errMsg = await parseErrorMessage(res, 'Erro no upload');
+        toast.error(errMsg);
       }
     } catch {
       toast.error('Erro ao conectar com o servidor de upload.');
@@ -355,6 +436,7 @@ export default function AdminTerceiraoPage() {
                       src={item.image || '/images/terceirao/combo-gold.jpg'}
                       alt={item.title}
                       fill
+                      unoptimized={item.image?.startsWith('data:')}
                       className="object-cover"
                       sizes="48px"
                     />
@@ -485,6 +567,7 @@ export default function AdminTerceiraoPage() {
                     src={activeItem.image || '/images/terceirao/combo-gold.jpg'}
                     alt={activeItem.title}
                     fill
+                    unoptimized={activeItem.image?.startsWith('data:')}
                     className="object-cover"
                     sizes="300px"
                   />
