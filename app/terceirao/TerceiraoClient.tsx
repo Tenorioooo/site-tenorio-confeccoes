@@ -339,7 +339,7 @@ export default function TerceiraoClient({
       <section className="relative bg-white pt-6 pb-16 sm:pt-8 sm:pb-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           {/* Topo mínimo sem menu (foco total em conversão) */}
-          <div className="flex items-center justify-between gap-4 mb-4 sm:mb-10 lg:mb-14">
+          <div className="relative z-20 flex items-center justify-between gap-4 mb-6 sm:mb-10 lg:mb-14">
             <Link
               href="/"
               className="inline-flex items-center gap-3 group"
@@ -444,9 +444,9 @@ export default function TerceiraoClient({
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="order-1 lg:order-2 lg:col-span-6 relative flex justify-center lg:justify-end"
+              className="order-1 lg:order-2 lg:col-span-6 relative z-0 flex justify-center lg:justify-end"
             >
-              <div className="relative w-full max-w-[520px] sm:max-w-[580px] lg:max-w-[680px] -my-6 sm:-my-8 overflow-visible">
+              <div className="relative w-full max-w-[520px] sm:max-w-[580px] lg:max-w-[680px] overflow-hidden">
                 <div className="relative aspect-[3/4] w-full">
                   <Image
                     src="/images/terceirao/hero-terceirao-2026.jpg"
