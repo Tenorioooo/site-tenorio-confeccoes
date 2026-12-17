@@ -446,22 +446,14 @@ export default function TerceiraoClient({
               transition={{ duration: 0.5, delay: 0.1 }}
               className="order-1 lg:order-2 lg:col-span-6 relative flex justify-center lg:justify-end"
             >
-              <div
-                onClick={() =>
-                  setSelectedPhoto({
-                    src: '/images/terceirao/hero-terceirao-2026.jpg',
-                    alt: 'Camiseta personalizada Terceirão 2026 Tenório Confecções',
-                  })
-                }
-                className="relative w-full max-w-[520px] sm:max-w-[580px] lg:max-w-[680px] -my-6 sm:-my-8 cursor-pointer group overflow-visible"
-              >
+              <div className="relative w-full max-w-[520px] sm:max-w-[580px] lg:max-w-[680px] -my-6 sm:-my-8 overflow-visible">
                 <div className="relative aspect-[3/4] w-full">
                   <Image
                     src="/images/terceirao/hero-terceirao-2026.jpg"
                     alt="Camiseta personalizada Terceirão 2026 Tenório Confecções"
                     fill
                     unoptimized
-                    className="object-contain scale-[1.16] group-hover:scale-[1.19] transition-transform duration-500"
+                    className="object-contain scale-[1.16]"
                     priority
                     sizes="(max-width: 1024px) 100vw, 680px"
                   />
