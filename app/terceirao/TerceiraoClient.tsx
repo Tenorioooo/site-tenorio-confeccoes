@@ -5,7 +5,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Sparkles,
   ArrowRight,
   Check,
   CheckCircle2,
@@ -15,16 +14,14 @@ import {
   Palette,
   MessageCircle,
   Truck,
-  ShieldCheck,
   Award,
   Users,
-  ChevronDown,
   ZoomIn,
   BadgeCheck,
   Heart,
   Shirt,
 } from 'lucide-react';
-import { ComboData, DEFAULT_COMBOS } from '@/lib/terceiraoData';
+import { ComboData } from '@/lib/terceiraoData';
 
 export interface TerceiraoPrintItem {
   id: string;
@@ -138,21 +135,88 @@ const PILLARS = [
   },
 ];
 
+const KIT_ITEMS = [
+  {
+    id: 'moletom',
+    eyebrow: 'CONFORTO & ALTA GRAMATURA',
+    title: 'Moletom Canguru Flanelado',
+    description:
+      'Moletom 3 cabos 320g super encorpado, quentinho e com capuz forrado. Todos os modelos de camiseta do catálogo também podem ir no moletom, com nome individual na manga e a lista da turma nas costas.',
+    image: '/images/terceirao/combo-moletom.jpg',
+    imageAlt: 'Moletom Canguru Flanelado personalizado para Terceirão',
+    highlights: [
+      'Tecido 3 cabos 320g/m² felpado (não encolhe e não deforma)',
+      'Estampa DTF Ultra HD que não descasca após lavagens',
+      'Nome individual na manga + lista completa da sala nas costas',
+    ],
+    ctaLabel: 'Quero incluir o Moletom',
+    whatsappText:
+      'Olá Tenório Confecções! Quero adicionar o *Moletom Canguru Flanelado* no pedido da minha turma de Terceirão!',
+  },
+  {
+    id: 'caneca-tirante',
+    eyebrow: 'EVENTOS, TROTE & INTERCLASSES',
+    title: 'Caneca 500ml + Tirante Personalizado',
+    description:
+      'O acessório indispensável para churrascos, jogos escolares, passeios e fotos oficiais. Caneca em alumínio 500ml acompanhada de tirante acetinado largo com mosquetão metálico reforçado.',
+    image: '/images/terceirao/combo-essencial.jpg',
+    imageAlt: 'Caneca personalizada com tirante acetinado para formandos',
+    highlights: [
+      'Caneca em alumínio 500ml com pintura eletrostática resistente',
+      'Tirante acetinado 40mm estampado frente e verso',
+      'Personalizada com a mesma identidade visual da camiseta',
+    ],
+    ctaLabel: 'Quero incluir Caneca + Tirante',
+    whatsappText:
+      'Olá Tenório Confecções! Quero adicionar *Caneca 500ml + Tirante* no pedido da minha turma de Terceirão!',
+  },
+  {
+    id: 'jaqueta-college',
+    eyebrow: 'ESTILO COLEGIAL AMERICANO',
+    title: 'Jaqueta College Varsity',
+    description:
+      'O visual mais marcante e exclusivo do último ano. Corpo em moletom pesado 340g, mangas contrastantes, botões de pressão metálicos, brasão da turma e nome individual no peito.',
+    image: '/images/terceirao/combo-college.jpg',
+    imageAlt: 'Jaqueta College Varsity personalizada para Terceirão',
+    highlights: [
+      'Corpo encorpado 340g com mangas em tom contrastante',
+      'Gola, punhos e barra em malha canelada listrada',
+      'Brasão da escola e nome individual em alta definição',
+    ],
+    ctaLabel: 'Quero incluir a Jaqueta College',
+    whatsappText:
+      'Olá Tenório Confecções! Quero adicionar a *Jaqueta College Varsity* no pedido da minha turma de Terceirão!',
+  },
+  {
+    id: 'bandeirao',
+    eyebrow: 'PARA AS FOTOS OFICIAIS DA SALA',
+    title: 'Bandeirão Oficial da Turma',
+    description:
+      'Destaque a sua sala no pátio, no trote, nos jogos e nas fotos de formatura com um bandeirão panorâmico exclusivo em tecido de alto brilho, costura reforçada e ilhós metálicos.',
+    image: '/images/terceirao/combo-gold.jpg',
+    imageAlt: 'Bandeirão oficial e itens personalizados para Terceirão',
+    highlights: [
+      'Tecido Oxford ou Cetim com cores vivas em sublimação total',
+      'Acabamento com costura dupla reforçada nas bordas',
+      'Ilhós metálicos nas pontas para facilitar fixação e fotos',
+    ],
+    ctaLabel: 'Quero incluir o Bandeirão',
+    whatsappText:
+      'Olá Tenório Confecções! Quero adicionar o *Bandeirão Oficial da Turma* no pedido do nosso Terceirão!',
+  },
+];
+
 const fadeUp = {
   hidden: { opacity: 0, y: 18 },
   visible: { opacity: 1, y: 0 },
 };
 
 export default function TerceiraoClient({
-  initialCombos,
   initialPrints = [],
   initialTestimonials = [],
   logoUrl = '/logo/LOGO2 - TENÓRIO CONFECÇÕES.png',
   whatsappNumber = '5518991795656',
 }: TerceiraoClientProps) {
-  const allCombos = initialCombos && initialCombos.length > 0 ? initialCombos : DEFAULT_COMBOS;
-  const combos = useMemo(() => allCombos.filter((c) => c.active !== false), [allCombos]);
-
   const testimonials =
     initialTestimonials.length > 0 ? initialTestimonials : FALLBACK_TESTIMONIALS;
 
@@ -164,7 +228,6 @@ export default function TerceiraoClient({
 
   const [visiblePrintsCount, setVisiblePrintsCount] = useState<number>(12);
   const [selectedPrint, setSelectedPrint] = useState<TerceiraoPrintItem | null>(null);
-  const [expandedComboId, setExpandedComboId] = useState<string | null>(null);
   const [selectedPhoto, setSelectedPhoto] = useState<{ src: string; alt: string } | null>(null);
   const [visibleTestimonialsCount, setVisibleTestimonialsCount] = useState<number>(6);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -609,216 +672,113 @@ export default function TerceiraoClient({
         </div>
       </section>
 
-      {/* ================= SEÇÃO 4: COMBOS & KITS COMPLETOS ================= */}
+      {/* ================= SEÇÃO 4: PRODUTOS ADICIONAIS EM FILEIRAS ALTERNADAS ================= */}
       <section id="combos" className="py-16 sm:py-24 bg-[#F4F5F7] scroll-mt-6">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          {/* Cabeçalho da seção */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14">
-            <div className="space-y-3 max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#283353]">
-                KITS COMPLETOS PARA FORMANDOS
-              </p>
-              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[#0F172A] tracking-tight leading-[1.1]">
-                Tudo fica melhor{' '}
-                <span className="underline decoration-[#FFC300] decoration-[6px] underline-offset-4">
-                  completo!
-                </span>
-              </h2>
-              <p className="text-base sm:text-[17px] font-medium text-[#64748B] leading-relaxed">
-                Além das camisetas, todos os modelos do catálogo podem ser feitos em moletom
-                flanelado 320g, jaqueta college, caneca com tirante e bandeirão oficial.
-              </p>
-            </div>
-
-            <a
-              href={buildWhatsAppUrl(
-                'Olá Tenório Confecções! Quero montar um kit personalizado para a nossa turma do Terceirão.'
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="self-start lg:self-auto inline-flex items-center gap-2 bg-white hover:bg-[#283353] text-[#283353] hover:text-white font-bold text-sm px-6 py-3.5 rounded-xl border-2 border-[#283353] transition-all duration-300 shrink-0"
-            >
-              <span>Montar kit sob medida</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
+          {/* Cabeçalho centralizado */}
+          <div className="text-center max-w-2xl mx-auto space-y-3 mb-14 sm:mb-20">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#283353]">
+              MONTE O KIT DO SEU JEITO
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[#0F172A] tracking-tight leading-[1.1]">
+              Tudo fica melhor{' '}
+              <span className="underline decoration-[#FFC300] decoration-[6px] underline-offset-4">
+                completo!
+              </span>
+            </h2>
+            <p className="text-base sm:text-[17px] font-medium text-[#64748B] leading-relaxed">
+              Além das camisetas, você pode adicionar cada item individualmente ao pedido da sua
+              turma — todos com a mesma estampa e identidade visual.
+            </p>
           </div>
 
-          {/* Cards de Combos limpos e escaneáveis (editáveis pelo /admin/terceirao) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
-            {combos.map((combo) => {
-              const isExpanded = expandedComboId === combo.id;
+          {/* Fileiras alternadas (Zig-Zag): Imagem — Texto / Texto — Imagem */}
+          <div className="space-y-16 sm:space-y-24">
+            {KIT_ITEMS.map((item, idx) => {
+              const isReversed = idx % 2 === 1;
               return (
-                <div
-                  key={combo.id}
-                  className={`bg-white rounded-[28px] overflow-hidden transition-all duration-300 flex flex-col justify-between ${combo.popular
-                    ? 'border-2 border-[#FFC300] shadow-[0_20px_50px_-20px_rgba(40,51,83,0.22)] ring-1 ring-[#FFC300]/40'
-                    : 'border border-[#E5E7EB] shadow-[0_12px_32px_-18px_rgba(40,51,83,0.16)] hover:shadow-[0_18px_40px_-18px_rgba(40,51,83,0.24)]'
-                    }`}
+                <motion.div
+                  key={item.id}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  variants={fadeUp}
+                  transition={{ duration: 0.4 }}
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
                 >
-                  <div>
-                    {/* Imagem do combo */}
+                  {/* Imagem */}
+                  <div
+                    className={`lg:col-span-6 ${isReversed ? 'lg:order-2' : 'lg:order-1'
+                      }`}
+                  >
                     <div
                       onClick={() =>
-                        setSelectedPhoto({ src: combo.image, alt: combo.title })
+                        setSelectedPhoto({ src: item.image, alt: item.imageAlt })
                       }
-                      className="relative aspect-[16/10] w-full bg-[#E5E7EB] overflow-hidden cursor-pointer group"
+                      className="relative rounded-[28px] overflow-hidden bg-white border border-[#E5E7EB] shadow-[0_20px_50px_-24px_rgba(40,51,83,0.28)] cursor-pointer group"
                     >
-                      <Image
-                        src={combo.image}
-                        alt={combo.title}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        sizes="(max-width: 1024px) 100vw, 600px"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/45 via-transparent to-transparent" />
-
-                      {/* Badges no topo */}
-                      <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-sm text-[#283353] text-xs font-extrabold shadow-sm">
-                          {combo.tag}
-                        </span>
-                        {combo.popular && (
-                          <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#FFC300] text-[#0F172A] text-xs font-extrabold shadow-sm">
-                            <Star className="w-3.5 h-3.5 fill-[#0F172A]" />
-                            Mais Escolhido
-                          </span>
-                        )}
+                      <div className="relative aspect-[4/3] w-full">
+                        <Image
+                          src={item.image}
+                          alt={item.imageAlt}
+                          fill
+                          className="object-cover group-hover:scale-105 transition-transform duration-500"
+                          sizes="(max-width: 1024px) 100vw, 580px"
+                        />
                       </div>
 
-                      {/* Ícone ampliar */}
-                      <div className="absolute bottom-3 right-3 bg-white/90 text-[#0F172A] text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm">
+                      <div className="absolute bottom-4 right-4 bg-white/95 backdrop-blur-sm text-[#0F172A] text-xs font-bold px-3.5 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm">
                         <ZoomIn className="w-3.5 h-3.5" />
                         <span>Ampliar</span>
                       </div>
                     </div>
+                  </div>
 
-                    {/* Conteúdo principal do combo */}
-                    <div className="p-6 sm:p-7 space-y-5">
-                      <div className="space-y-1.5">
-                        <h3 className="text-2xl font-extrabold text-[#0F172A] tracking-tight">
-                          {combo.title}
-                        </h3>
-                        <p className="text-xs font-bold text-[#283353]">
-                          {combo.priceEstimate}
-                        </p>
-                        <p className="text-sm text-[#64748B] leading-relaxed pt-1">
-                          {combo.shortDesc}
-                        </p>
-                      </div>
+                  {/* Texto */}
+                  <div
+                    className={`lg:col-span-6 space-y-5 ${isReversed ? 'lg:order-1 lg:pr-4' : 'lg:order-2 lg:pl-4'
+                      }`}
+                  >
+                    <div className="space-y-2.5">
+                      <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#283353]">
+                        {item.eyebrow}
+                      </p>
+                      <h3 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#0F172A] tracking-tight leading-[1.15]">
+                        {item.title}
+                      </h3>
+                      <p className="text-base text-[#64748B] font-medium leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
 
-                      {/* Lista enxuta de itens inclusos */}
-                      <ul className="space-y-2">
-                        {combo.itemsList.map((item, i) => (
-                          <li
-                            key={i}
-                            className="flex items-start gap-2.5 text-sm font-medium text-[#334155]"
-                          >
-                            <span className="w-5 h-5 rounded-full bg-[#FFC300]/25 text-[#283353] flex items-center justify-center shrink-0 mt-0.5">
-                              <Check className="w-3.5 h-3.5 stroke-[3]" />
-                            </span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
+                    <ul className="space-y-2.5 pt-1">
+                      {item.highlights.map((h, hIdx) => (
+                        <li
+                          key={hIdx}
+                          className="flex items-start gap-2.5 text-sm sm:text-[15px] font-semibold text-[#334155]"
+                        >
+                          <span className="w-5 h-5 rounded-full bg-[#FFC300] text-[#0F172A] flex items-center justify-center shrink-0 mt-0.5">
+                            <Check className="w-3.5 h-3.5 stroke-[3]" />
+                          </span>
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
 
-                      {/* Botão expansível para ficha técnica e detalhes */}
-                      {(combo.materials.length > 0 || combo.bonuses.length > 0) && (
-                        <div className="pt-1">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setExpandedComboId(isExpanded ? null : combo.id)
-                            }
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#283353] hover:text-[#0F172A] transition-colors"
-                          >
-                            <span>
-                              {isExpanded
-                                ? 'Ocultar ficha técnica e bônus'
-                                : 'Ver ficha técnica e bônus inclusos'}
-                            </span>
-                            <ChevronDown
-                              className={`w-4 h-4 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''
-                                }`}
-                            />
-                          </button>
-
-                          <AnimatePresence initial={false}>
-                            {isExpanded && (
-                              <motion.div
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: 'auto', opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.25 }}
-                                className="overflow-hidden"
-                              >
-                                <div className="mt-4 pt-4 border-t border-[#EEEEEE] space-y-4">
-                                  {combo.materials.length > 0 && (
-                                    <div className="space-y-2">
-                                      <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#64748B]">
-                                        Ficha Técnica
-                                      </p>
-                                      <div className="bg-[#F8F9FA] rounded-xl p-3.5 space-y-2">
-                                        {combo.materials.map((m, idx) => (
-                                          <div
-                                            key={idx}
-                                            className="flex flex-col sm:flex-row sm:justify-between gap-0.5 text-xs border-b border-[#EEEEEE] last:border-b-0 pb-1.5 last:pb-0"
-                                          >
-                                            <span className="text-[#64748B] font-medium">
-                                              {m.label}
-                                            </span>
-                                            <span className="text-[#0F172A] font-bold">
-                                              {m.value}
-                                            </span>
-                                          </div>
-                                        ))}
-                                      </div>
-                                    </div>
-                                  )}
-
-                                  {combo.bonuses.length > 0 && (
-                                    <div className="space-y-2">
-                                      <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#64748B]">
-                                        Bônus da Comissão
-                                      </p>
-                                      <ul className="space-y-1.5">
-                                        {combo.bonuses.map((bonus, idx) => (
-                                          <li
-                                            key={idx}
-                                            className="flex items-start gap-2 text-xs font-medium text-[#334155]"
-                                          >
-                                            <Sparkles className="w-3.5 h-3.5 text-[#EAB308] shrink-0 mt-0.5" />
-                                            <span>{bonus}</span>
-                                          </li>
-                                        ))}
-                                      </ul>
-                                    </div>
-                                  )}
-                                </div>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      )}
+                    <div className="pt-2">
+                      <a
+                        href={buildWhatsAppUrl(item.whatsappText)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2.5 bg-[#283353] hover:bg-[#1C253D] text-white font-bold text-sm sm:text-[15px] px-7 py-3.5 rounded-xl transition-all duration-300 shadow-sm hover:-translate-y-0.5"
+                      >
+                        <MessageCircle className="w-4 h-4 text-[#FFC300]" />
+                        <span>{item.ctaLabel}</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </a>
                     </div>
                   </div>
-
-                  {/* CTA do card */}
-                  <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-2">
-                    <a
-                      href={buildWhatsAppUrl(combo.whatsappText)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`w-full inline-flex items-center justify-center gap-2.5 font-bold text-[15px] px-6 py-4 rounded-xl transition-all duration-300 ${combo.popular
-                        ? 'bg-[#FFC300] hover:bg-[#EBB300] text-[#0F172A] shadow-sm'
-                        : 'bg-[#283353] hover:bg-[#1C253D] text-white'
-                        }`}
-                    >
-                      <MessageCircle className="w-4 h-4" />
-                      <span>Cotar {combo.title}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
