@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { useFavorites } from '@/lib/favorites';
-import { Heart, CheckCircle, Scale, Sparkles } from 'lucide-react';
+import { Heart, Scale, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 
 export interface PrintData {
@@ -22,35 +22,41 @@ interface PrintCardProps {
   isComparing?: boolean;
 }
 
-export function PrintCard({ print, onSelect, onCompareToggle, isComparing }: PrintCardProps) {
+export function PrintCard({
+  print,
+  onSelect,
+  onCompareToggle,
+  isComparing,
+}: PrintCardProps) {
   const { isPrintFavorite, toggleFavoritePrint } = useFavorites();
   const isFav = isPrintFavorite(print.code);
 
   let parsedTags: string[] = [];
   try {
-    parsedTags = typeof print.tags === 'string' ? JSON.parse(print.tags) : print.tags || [];
+    parsedTags =
+      typeof print.tags === 'string' ? JSON.parse(print.tags) : print.tags || [];
   } catch (e) {
     parsedTags = [];
   }
 
   return (
-    <div className="group bg-slate-950 border border-slate-800 hover:border-blue-400/40 rounded-xl sm:rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between h-full">
+    <div className="group bg-white border-2 border-[#EEEEEE] hover:border-[#283353]/30 rounded-[24px] overflow-hidden shadow-[0_10px_30px_-20px_rgba(40,51,83,0.16)] hover:shadow-[0_18px_36px_-18px_rgba(40,51,83,0.22)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full">
       {/* Image Thumbnail */}
-      <div className="relative h-36 sm:h-64 w-full bg-slate-900 overflow-hidden">
+      <div className="relative h-40 sm:h-64 w-full bg-[#FAFAFA] overflow-hidden">
         <Image
           src={print.imageUrl}
           alt={`${print.code} - ${print.name}`}
           fill
-          className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
+          className="object-contain p-2.5 group-hover:scale-105 transition-transform duration-500"
         />
 
         {/* Favorite Heart Button */}
         <button
           onClick={() => toggleFavoritePrint(print.code)}
-          className={`absolute top-2 sm:top-3 right-2 sm:right-3 p-1.5 sm:p-2.5 rounded-full backdrop-blur-md border transition-all ${
+          className={`absolute top-2.5 right-2.5 p-2 rounded-full border transition-all shadow-sm ${
             isFav
-              ? 'bg-rose-500 text-white border-rose-400 shadow-lg shadow-rose-500/30'
-              : 'bg-slate-950/70 text-slate-300 border-slate-700 hover:text-rose-400 hover:bg-slate-900'
+              ? 'bg-[#EF4444] text-white border-[#EF4444]'
+              : 'bg-white/90 text-[#64748B] border-[#E5E7EB] hover:text-[#EF4444]'
           }`}
           title={isFav ? 'Remover estampa dos favoritos' : 'Favoritar estampa'}
         >
@@ -58,15 +64,15 @@ export function PrintCard({ print, onSelect, onCompareToggle, isComparing }: Pri
         </button>
 
         {/* EST Code Badge */}
-        <span className="absolute top-2 sm:top-3 left-2 sm:left-3 bg-blue-500 text-slate-950 font-black text-[10px] sm:text-xs px-2 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg shadow-lg tracking-wider">
+        <span className="absolute top-2.5 left-2.5 bg-[#FFC300] text-[#0F172A] font-extrabold text-[10px] sm:text-xs px-2.5 py-1 rounded-full shadow-xs tracking-wide">
           {print.code}
         </span>
 
         {/* Category Badges */}
         {print.categories && print.categories.length > 0 && (
-          <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 flex flex-wrap gap-1 bg-slate-950/85 backdrop-blur-md border border-slate-800 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full">
+          <div className="absolute bottom-2.5 left-2.5 flex flex-wrap gap-1 bg-white/95 backdrop-blur-sm border border-[#E5E7EB] px-2.5 py-0.5 rounded-full shadow-xs">
             {print.categories.slice(0, 1).map((c, idx) => (
-              <span key={idx} className="text-[9px] sm:text-[10px] font-bold text-blue-400">
+              <span key={idx} className="text-[9px] sm:text-[10px] font-bold text-[#283353]">
                 {c.category.name}
               </span>
             ))}
@@ -75,19 +81,18 @@ export function PrintCard({ print, onSelect, onCompareToggle, isComparing }: Pri
       </div>
 
       {/* Body Information */}
-      <div className="p-3 sm:p-5 flex-1 flex flex-col justify-between space-y-2.5 sm:space-y-4">
-        <div className="space-y-1 sm:space-y-2">
-          <h3 className="font-serif font-bold text-xs sm:text-lg text-white group-hover:text-blue-400 transition-colors line-clamp-1">
+      <div className="p-3.5 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
+        <div className="space-y-1.5">
+          <h3 className="font-extrabold text-xs sm:text-base text-[#0F172A] group-hover:text-[#283353] transition-colors line-clamp-1">
             {print.name}
           </h3>
 
-          {/* Tags */}
           {parsedTags.length > 0 && (
             <div className="flex flex-wrap gap-1 pt-0.5">
               {parsedTags.slice(0, 2).map((tag, idx) => (
                 <span
                   key={idx}
-                  className="text-[9px] sm:text-[10px] bg-slate-900 text-slate-400 px-1.5 sm:px-2 py-0.5 rounded border border-slate-800"
+                  className="text-[9px] sm:text-[10px] bg-[#F4F5F7] text-[#64748B] font-semibold px-2 py-0.5 rounded-full"
                 >
                   #{tag}
                 </span>
@@ -97,14 +102,18 @@ export function PrintCard({ print, onSelect, onCompareToggle, isComparing }: Pri
         </div>
 
         {/* Action Buttons */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2 pt-1.5 sm:pt-2 border-t border-slate-900">
+        <div
+          className={`grid ${
+            onCompareToggle ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
+          } gap-1.5 sm:gap-2 pt-2 border-t border-[#F1F5F9]`}
+        >
           {onCompareToggle && (
             <button
               onClick={() => onCompareToggle(print)}
-              className={`hidden sm:flex items-center justify-center gap-1.5 text-xs font-bold py-2 sm:py-2.5 rounded-xl border transition-all ${
+              className={`hidden sm:flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 rounded-xl border transition-all ${
                 isComparing
-                  ? 'bg-blue-600 text-white border-blue-500'
-                  : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800 hover:border-slate-700'
+                  ? 'bg-[#283353] text-white border-[#283353]'
+                  : 'bg-[#F4F5F7] hover:bg-[#E5E7EB] text-[#475569] border-[#E5E7EB]'
               }`}
             >
               <Scale className="w-3.5 h-3.5" />
@@ -116,13 +125,15 @@ export function PrintCard({ print, onSelect, onCompareToggle, isComparing }: Pri
             onClick={() => {
               if (onSelect) onSelect(print);
               else {
-                toast.success(`Estampa ${print.code} selecionada! Acesse a montagem de orçamento.`);
+                toast.success(
+                  `Estampa ${print.code} selecionada! Acesse a montagem de orçamento.`
+                );
               }
             }}
-            className="w-full flex items-center justify-center gap-1 bg-blue-500 hover:bg-blue-400 text-slate-950 text-[10px] sm:text-xs font-black py-2 sm:py-2.5 rounded-lg sm:rounded-xl shadow-md hover:shadow-blue-500/20 transition-all active:scale-95"
+            className="w-full flex items-center justify-center gap-1 bg-[#FFC300] hover:bg-[#EBB300] text-[#0F172A] text-[10px] sm:text-xs font-extrabold py-2 sm:py-2.5 rounded-xl shadow-xs transition-all active:scale-95"
           >
             <Sparkles className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
-            <span>USAR ESTAMPA</span>
+            <span>Usar Estampa</span>
           </button>
         </div>
       </div>

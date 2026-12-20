@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useFavorites } from '@/lib/favorites';
 import { useQuoteCart } from '@/lib/cart';
-import { Heart, Plus, Eye, Sparkles } from 'lucide-react';
+import { Heart, Plus, Eye } from 'lucide-react';
 import { toast } from 'sonner';
 import { trackEvent } from '@/lib/analytics';
 
@@ -14,7 +14,6 @@ interface ProductCardProps {
     id: string;
     name: string;
     slug: string;
-    // Mantém category para compatibilidade, mas será derivado de categories se existir
     category: string;
     description: string;
     priceRange?: string | null;
@@ -53,25 +52,25 @@ export function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <div className="group bg-slate-950 border border-slate-800 hover:border-slate-700 rounded-xl sm:rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-blue-500/5 transition-all duration-300 flex flex-col justify-between h-full">
+    <div className="group bg-white border-2 border-[#EEEEEE] hover:border-[#283353]/30 rounded-[22px] overflow-hidden shadow-[0_10px_30px_-20px_rgba(40,51,83,0.16)] hover:shadow-[0_18px_36px_-18px_rgba(40,51,83,0.22)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full">
       {/* Top Image Container */}
-      <div className="relative h-36 sm:h-60 w-full bg-slate-900 overflow-hidden">
+      <div className="relative h-36 sm:h-60 w-full bg-[#F8F9FA] overflow-hidden">
         <Link href={`/produtos/${product.slug}`}>
           <Image
             src={mainImage}
             alt={product.name}
             fill
-            className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
+            className="object-cover group-hover:scale-105 transition-transform duration-500"
           />
         </Link>
 
         {/* Favorite Heart Button */}
         <button
           onClick={() => toggleFavoriteProduct(product.id)}
-          className={`absolute top-2 sm:top-3 right-2 sm:right-3 p-1.5 sm:p-2.5 rounded-full backdrop-blur-md border transition-all ${
+          className={`absolute top-2.5 right-2.5 p-2 rounded-full border transition-all shadow-sm ${
             isFav
-              ? 'bg-rose-500 text-white border-rose-400 shadow-lg shadow-rose-500/30'
-              : 'bg-slate-950/70 text-slate-300 border-slate-700 hover:text-rose-400 hover:bg-slate-900'
+              ? 'bg-[#EF4444] text-white border-[#EF4444]'
+              : 'bg-white/90 text-[#64748B] border-[#E5E7EB] hover:text-[#EF4444]'
           }`}
           title={isFav ? 'Remover dos favoritos' : 'Favoritar produto'}
         >
@@ -80,9 +79,9 @@ export function ProductCard({ product }: ProductCardProps) {
 
         {/* Category Badges */}
         {product.categories && product.categories.length > 0 && (
-          <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 flex flex-wrap gap-1 bg-slate-950/85 backdrop-blur-md border border-slate-800 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full uppercase tracking-wider">
+          <div className="absolute bottom-2.5 left-2.5 flex flex-wrap gap-1 bg-white/95 backdrop-blur-sm border border-[#E5E7EB] px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
             {product.categories.slice(0, 1).map((c, idx) => (
-              <span key={idx} className="text-[9px] sm:text-[10px] font-bold text-blue-400">
+              <span key={idx} className="text-[9px] sm:text-[10px] font-extrabold text-[#283353]">
                 {c.category.name}
               </span>
             ))}
@@ -91,50 +90,49 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
 
       {/* Product Information */}
-      <div className="p-3 sm:p-5 flex-1 flex flex-col justify-between space-y-2.5 sm:space-y-4">
-        <div className="space-y-1 sm:space-y-2">
+      <div className="p-3.5 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
+        <div className="space-y-1.5">
           <Link href={`/produtos/${product.slug}`}>
-            <h3 className="font-bold text-xs sm:text-base text-white hover:text-blue-400 transition-colors line-clamp-1">
+            <h3 className="font-extrabold text-xs sm:text-base text-[#0F172A] hover:text-[#283353] transition-colors line-clamp-1">
               {product.name}
             </h3>
           </Link>
 
-          <p className="text-[11px] sm:text-xs text-slate-400 line-clamp-2 leading-relaxed hidden xs:block sm:block">
+          <p className="text-[11px] sm:text-xs text-[#64748B] font-medium line-clamp-2 leading-relaxed hidden sm:block">
             {product.description}
           </p>
 
-          {/* Tags */}
           <div className="flex flex-wrap gap-1 pt-0.5">
-            <span className="text-[9px] sm:text-[10px] bg-slate-900 text-slate-300 px-1.5 sm:px-2 py-0.5 rounded border border-slate-800">
+            <span className="text-[9px] sm:text-[10px] font-semibold bg-[#F4F5F7] text-[#475569] px-2 py-0.5 rounded-full">
               Personalizável
             </span>
           </div>
         </div>
 
         {/* Price tag note */}
-        <div className="pt-1.5 sm:pt-2 border-t border-slate-900 flex items-center justify-between">
-          <span className="text-[10px] sm:text-xs text-slate-400 font-medium truncate">
+        <div className="pt-2 border-t border-[#F1F5F9] flex items-center justify-between">
+          <span className="text-[10px] sm:text-xs text-[#283353] font-bold truncate">
             {product.priceRange || 'Sob Orçamento'}
           </span>
         </div>
 
         {/* Action Buttons */}
-        <div className="grid grid-cols-2 gap-1.5 sm:gap-2 pt-0.5">
+        <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
           <Link
             href={`/produtos/${product.slug}`}
-            className="flex items-center justify-center gap-1 bg-slate-900 hover:bg-slate-800 text-slate-200 text-[10px] sm:text-xs font-bold py-2 sm:py-2.5 rounded-lg sm:rounded-xl border border-slate-800 hover:border-slate-700 transition-all active:scale-95"
+            className="flex items-center justify-center gap-1 bg-[#F4F5F7] hover:bg-[#E5E7EB] text-[#0F172A] text-[10px] sm:text-xs font-bold py-2 sm:py-2.5 rounded-xl transition-all active:scale-95"
           >
             <Eye className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
-            <span className="hidden sm:inline">DETALHES</span>
-            <span className="sm:hidden">VER</span>
+            <span className="hidden sm:inline">Detalhes</span>
+            <span className="sm:hidden">Ver</span>
           </Link>
 
           <button
             onClick={handleQuickAdd}
-            className="flex items-center justify-center gap-1 bg-blue-500 hover:bg-blue-400 text-slate-950 text-[10px] sm:text-xs font-black py-2 sm:py-2.5 rounded-lg sm:rounded-xl shadow-md hover:shadow-blue-500/20 transition-all active:scale-95"
+            className="flex items-center justify-center gap-1 bg-[#FFC300] hover:bg-[#EBB300] text-[#0F172A] text-[10px] sm:text-xs font-extrabold py-2 sm:py-2.5 rounded-xl shadow-xs transition-all active:scale-95"
           >
             <Plus className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
-            <span>ORÇAR</span>
+            <span>Orçar</span>
           </button>
         </div>
       </div>

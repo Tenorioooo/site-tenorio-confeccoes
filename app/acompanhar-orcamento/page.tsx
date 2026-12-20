@@ -104,16 +104,19 @@ function TrackQuoteContent() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <div className="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
       {/* Banner Header (Hidden on print) */}
-      <div className="text-center max-w-2xl mx-auto space-y-4 print:hidden">
-        <span className="text-xs font-bold uppercase tracking-widest text-blue-400 bg-blue-400/10 border border-blue-400/20 px-3.5 py-1 rounded-full">
+      <div className="text-center max-w-2xl mx-auto space-y-3 print:hidden">
+        <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#283353]">
           CONSULTA ONLINE &amp; PROPOSTA
-        </span>
-        <h1 className="text-3xl sm:text-5xl font-serif font-extrabold text-white tracking-tight">
-          Acompanhe seu Orçamento
+        </p>
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0F172A] tracking-tight">
+          Acompanhe seu{' '}
+          <span className="underline decoration-[#FFC300] decoration-[6px] underline-offset-4">
+            Orçamento
+          </span>
         </h1>
-        <p className="text-slate-300 text-base">
+        <p className="text-[#64748B] text-base font-medium">
           Consulte o status da sua produção ou baixe a proposta comercial em PDF.
         </p>
       </div>
@@ -121,25 +124,25 @@ function TrackQuoteContent() {
       {/* Search Input Box (Hidden on print) */}
       <form
         onSubmit={handleSearch}
-        className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4 shadow-2xl max-w-xl mx-auto print:hidden"
+        className="bg-[#F8F9FA] border border-[#E5E7EB] rounded-[28px] p-6 sm:p-8 space-y-4 max-w-xl mx-auto print:hidden"
       >
-        <label className="text-xs font-bold text-slate-300 uppercase tracking-wider block text-center">
+        <label className="text-xs font-extrabold text-[#283353] uppercase tracking-wider block text-center">
           Digite seu código de orçamento:
         </label>
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2.5">
           <input
             type="text"
             placeholder="Ex: ORC-2026-000184"
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
-            className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-base font-bold text-white uppercase text-center placeholder-slate-600 focus:border-blue-400 focus:outline-none"
+            className="flex-1 bg-white border border-[#E5E7EB] rounded-xl px-4 py-3.5 text-base font-extrabold text-[#0F172A] uppercase text-center placeholder-[#94A3B8] focus:border-[#283353] focus:outline-none"
           />
           <button
             type="submit"
             disabled={loading}
-            className="bg-blue-500 hover:bg-blue-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition-all"
+            className="bg-[#FFC300] hover:bg-[#EBB300] text-[#0F172A] font-extrabold px-6 py-3.5 rounded-xl shadow-xs transition-all text-sm"
           >
-            {loading ? 'BUSCANDO...' : 'CONSULTAR'}
+            {loading ? 'Buscando...' : 'Consultar'}
           </button>
         </div>
       </form>
@@ -148,17 +151,17 @@ function TrackQuoteContent() {
       {searched && !loading && (
         <div className="space-y-8">
           {!quote ? (
-            <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-8 text-center space-y-3 max-w-md mx-auto print:hidden">
-              <AlertCircle className="w-10 h-10 text-blue-400 mx-auto" />
-              <h3 className="text-lg font-bold text-white">Orçamento não localizado</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+            <div className="bg-[#F8F9FA] border border-[#E5E7EB] rounded-[28px] p-8 text-center space-y-3 max-w-md mx-auto print:hidden">
+              <AlertCircle className="w-10 h-10 text-[#283353] mx-auto" />
+              <h3 className="text-lg font-extrabold text-[#0F172A]">Orçamento não localizado</h3>
+              <p className="text-xs text-[#64748B] font-medium leading-relaxed">
                 Não encontramos nenhuma solicitação com o código{' '}
-                <span className="font-mono text-blue-400 font-bold">{code}</span>. Verifique a digitação ou
+                <span className="font-mono text-[#283353] font-extrabold">{code}</span>. Verifique a digitação ou
                 entre em contato pelo WhatsApp.
               </p>
             </div>
           ) : (
-            <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-10 space-y-8 shadow-2xl print:bg-white print:text-black print:border-none print:shadow-none print:p-0">
+            <div className="bg-white border border-[#E5E7EB] rounded-[28px] p-6 sm:p-10 space-y-8 shadow-[0_16px_40px_-24px_rgba(40,51,83,0.18)] print:bg-white print:text-black print:border-none print:shadow-none print:p-0">
               {/* Header exclusivo para impressão */}
               <div className="hidden print:flex items-center justify-between border-b-2 border-black pb-4 mb-4">
                 <div>
@@ -176,10 +179,10 @@ function TrackQuoteContent() {
               </div>
 
               {/* Action Toolbar on Screen */}
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-6 print:hidden">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E7EB] pb-6 print:hidden">
                 <div>
-                  <span className="text-xs text-slate-400 font-medium">Código do Orçamento</span>
-                  <h3 className="font-mono text-2xl font-black text-blue-400 tracking-wider">
+                  <span className="text-xs text-[#64748B] font-semibold">Código do Orçamento</span>
+                  <h3 className="font-mono text-2xl font-extrabold text-[#283353] tracking-wider">
                     {quote.quoteCode}
                   </h3>
                 </div>
@@ -187,15 +190,15 @@ function TrackQuoteContent() {
                 <div className="flex items-center gap-2.5">
                   <button
                     onClick={handlePrint}
-                    className="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-bold px-4 py-2.5 rounded-xl border border-slate-700 text-xs transition-all shadow-md active:scale-95"
+                    className="inline-flex items-center gap-2 bg-[#F4F5F7] hover:bg-[#E5E7EB] text-[#0F172A] font-bold px-4 py-2.5 rounded-xl border border-[#E5E7EB] text-xs transition-all active:scale-95"
                   >
-                    <Printer className="w-4 h-4 text-blue-400" />
+                    <Printer className="w-4 h-4 text-[#283353]" />
                     <span>Imprimir / Salvar PDF</span>
                   </button>
 
                   <button
                     onClick={handleWhatsAppContact}
-                    className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition-all shadow-md active:scale-95"
+                    className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white font-bold px-4 py-2.5 rounded-xl text-xs transition-all active:scale-95"
                   >
                     <MessageCircle className="w-4 h-4 fill-white/20" />
                     <span>Falar no WhatsApp</span>
@@ -204,30 +207,30 @@ function TrackQuoteContent() {
               </div>
 
               {/* Customer & Details Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs print:bg-gray-50 print:border-gray-200 print:text-black">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] text-xs print:bg-gray-50 print:border-gray-200 print:text-black">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-500 print:text-gray-500 block">Cliente:</span>
-                  <p className="font-bold text-white text-sm print:text-black">{quote.customerName}</p>
+                  <span className="text-[10px] uppercase font-bold text-[#64748B] print:text-gray-500 block">Cliente:</span>
+                  <p className="font-extrabold text-[#0F172A] text-sm print:text-black">{quote.customerName}</p>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-500 print:text-gray-500 block">WhatsApp:</span>
-                  <p className="font-semibold text-slate-200 print:text-black">{quote.whatsapp}</p>
+                  <span className="text-[10px] uppercase font-bold text-[#64748B] print:text-gray-500 block">WhatsApp:</span>
+                  <p className="font-bold text-[#334155] print:text-black">{quote.whatsapp}</p>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-500 print:text-gray-500 block">Localidade:</span>
-                  <p className="font-semibold text-slate-200 print:text-black">
+                  <span className="text-[10px] uppercase font-bold text-[#64748B] print:text-gray-500 block">Localidade:</span>
+                  <p className="font-bold text-[#334155] print:text-black">
                     {quote.city || 'Não informada'}{quote.state ? ` - ${quote.state}` : ''}
                   </p>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-500 print:text-gray-500 block">Prazo Desejado:</span>
-                  <p className="font-semibold text-slate-200 print:text-black">{quote.desiredDate || 'A combinar'}</p>
+                  <span className="text-[10px] uppercase font-bold text-[#64748B] print:text-gray-500 block">Prazo Desejado:</span>
+                  <p className="font-bold text-[#334155] print:text-black">{quote.desiredDate || 'A combinar'}</p>
                 </div>
               </div>
 
               {/* Status Timeline (Hidden on Print) */}
               <div className="space-y-4 print:hidden">
-                <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+                <h4 className="text-xs font-extrabold text-[#283353] uppercase tracking-widest">
                   Status Atual da Produção:
                 </h4>
 
@@ -241,21 +244,21 @@ function TrackQuoteContent() {
                         key={st}
                         className={`p-3.5 rounded-2xl border transition-all ${
                           isCurrent
-                            ? 'bg-blue-500/20 border-blue-400 text-blue-300 shadow-lg shadow-blue-500/10'
+                            ? 'bg-[#FFFBEB] border-[#FFC300] text-[#0F172A] shadow-xs'
                             : isPast
-                            ? 'bg-slate-950 border-emerald-500/40 text-emerald-400'
-                            : 'bg-slate-950/60 border-slate-800/80 text-slate-600'
+                            ? 'bg-[#ECFDF5] border-[#A7F3D0] text-[#166534]'
+                            : 'bg-[#F8F9FA] border-[#E5E7EB] text-[#94A3B8]'
                         }`}
                       >
                         <div className="flex items-center gap-1.5 mb-1">
                           {isPast || isCurrent ? (
                             <CheckCircle2
                               className={`w-3.5 h-3.5 ${
-                                isCurrent ? 'text-blue-400 animate-pulse' : 'text-emerald-400'
+                                isCurrent ? 'text-[#283353] animate-pulse' : 'text-[#16A34A]'
                               }`}
                             />
                           ) : (
-                            <Clock className="w-3.5 h-3.5 text-slate-600" />
+                            <Clock className="w-3.5 h-3.5 text-[#94A3B8]" />
                           )}
                           <span className="text-[10px] font-extrabold uppercase">Etapa {idx + 1}</span>
                         </div>
@@ -267,14 +270,14 @@ function TrackQuoteContent() {
               </div>
 
               {/* Items Table */}
-              <div className="space-y-3 border-t border-slate-800 pt-6 text-xs print:border-gray-300">
-                <h4 className="font-bold text-white text-sm print:text-black">
+              <div className="space-y-3 border-t border-[#E5E7EB] pt-6 text-xs print:border-gray-300">
+                <h4 className="font-extrabold text-[#0F172A] text-sm print:text-black">
                   Itens e Especificações Solicitadas:
                 </h4>
 
-                <div className="border border-slate-800 rounded-2xl overflow-hidden print:border-gray-300">
+                <div className="border border-[#E5E7EB] rounded-2xl overflow-hidden print:border-gray-300">
                   <table className="w-full text-left">
-                    <thead className="bg-slate-950 text-slate-300 font-bold border-b border-slate-800 print:bg-gray-100 print:text-black print:border-gray-300">
+                    <thead className="bg-[#F8F9FA] text-[#283353] font-extrabold border-b border-[#E5E7EB] print:bg-gray-100 print:text-black print:border-gray-300">
                       <tr>
                         <th className="py-3 px-4">Item / Produto</th>
                         <th className="py-3 px-4">Estampa / Arte</th>
@@ -282,39 +285,39 @@ function TrackQuoteContent() {
                         <th className="py-3 px-4 text-right">Qtd</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/80 print:divide-gray-200">
+                    <tbody className="divide-y divide-[#F1F5F9] print:divide-gray-200">
                       {quote.items?.map((item: any, idx: number) => {
                         const sizesText = item.sizes && item.sizes.length > 0
                           ? item.sizes.map((s: any) => `${s.size}: ${s.quantity}`).join(', ')
                           : 'Tamanho único';
 
                         return (
-                          <tr key={item.id || idx} className="hover:bg-slate-950/40 print:hover:bg-transparent">
-                            <td className="py-3 px-4 font-bold text-white print:text-black">
+                          <tr key={item.id || idx} className="hover:bg-[#F8F9FA] print:hover:bg-transparent">
+                            <td className="py-3 px-4 font-bold text-[#0F172A] print:text-black">
                               {item.productName}
                               {item.notes && (
-                                <p className="text-[10px] text-slate-400 print:text-gray-600 font-normal mt-0.5">
+                                <p className="text-[10px] text-[#64748B] print:text-gray-600 font-normal mt-0.5">
                                   Obs: {item.notes}
                                 </p>
                               )}
                             </td>
-                            <td className="py-3 px-4 text-slate-300 print:text-gray-700">
+                            <td className="py-3 px-4 text-[#334155] print:text-gray-700">
                               {item.printCode ? (
-                                <span className="font-mono text-blue-400 print:text-black font-semibold">
+                                <span className="font-mono text-[#283353] print:text-black font-bold">
                                   {item.printCode} {item.printName ? `(${item.printName})` : ''}
                                 </span>
                               ) : item.hasCustomArt ? (
-                                <span className="text-emerald-400 print:text-black font-semibold">
+                                <span className="text-[#16A34A] print:text-black font-bold">
                                   Arte Própria Enviada
                                 </span>
                               ) : (
-                                <span className="text-slate-500 print:text-gray-500">Sem estampa</span>
+                                <span className="text-[#94A3B8] print:text-gray-500">Sem estampa</span>
                               )}
                             </td>
-                            <td className="py-3 px-4 text-slate-300 print:text-gray-700 font-mono text-[11px]">
+                            <td className="py-3 px-4 text-[#475569] print:text-gray-700 font-mono text-[11px]">
                               {sizesText}
                             </td>
-                            <td className="py-3 px-4 text-right font-black text-blue-400 print:text-black text-sm">
+                            <td className="py-3 px-4 text-right font-extrabold text-[#283353] print:text-black text-sm">
                               {item.quantity} un
                             </td>
                           </tr>
@@ -326,9 +329,9 @@ function TrackQuoteContent() {
 
                 {quote.estimatedTotal && quote.estimatedTotal > 0 && (
                   <div className="flex justify-end pt-3">
-                    <div className="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-right print:border-gray-300 print:bg-gray-50">
-                      <span className="text-[11px] text-slate-400 print:text-gray-600 block">Total Estimado:</span>
-                      <span className="text-lg font-black text-emerald-400 print:text-black">
+                    <div className="bg-[#ECFDF5] border border-[#A7F3D0] rounded-xl px-4 py-2.5 text-right print:border-gray-300 print:bg-gray-50">
+                      <span className="text-[11px] text-[#166534] print:text-gray-600 font-bold block">Total Estimado:</span>
+                      <span className="text-lg font-extrabold text-[#16A34A] print:text-black">
                         {formatCurrency(quote.estimatedTotal)}
                       </span>
                     </div>
@@ -338,9 +341,9 @@ function TrackQuoteContent() {
 
               {/* Observações Gerais */}
               {quote.notes && (
-                <div className="p-4 bg-slate-950/60 border border-slate-800 rounded-2xl text-xs space-y-1 print:bg-gray-50 print:border-gray-200">
-                  <span className="font-bold text-slate-300 print:text-black block">Observações do Cliente:</span>
-                  <p className="text-slate-400 print:text-gray-700 leading-relaxed">{quote.notes}</p>
+                <div className="p-4 bg-[#F8F9FA] border border-[#E5E7EB] rounded-2xl text-xs space-y-1 print:bg-gray-50 print:border-gray-200">
+                  <span className="font-extrabold text-[#0F172A] print:text-black block">Observações do Cliente:</span>
+                  <p className="text-[#475569] print:text-gray-700 leading-relaxed">{quote.notes}</p>
                 </div>
               )}
 
@@ -370,8 +373,8 @@ function TrackQuoteContent() {
 
 export default function TrackQuotePage() {
   return (
-    <div className="py-16 bg-slate-950 text-white min-h-screen">
-      <Suspense fallback={<div className="py-20 text-center text-slate-400">Carregando...</div>}>
+    <div className="py-12 sm:py-16 bg-white text-[#0F172A] min-h-screen">
+      <Suspense fallback={<div className="py-20 text-center text-[#64748B]">Carregando...</div>}>
         <TrackQuoteContent />
       </Suspense>
     </div>

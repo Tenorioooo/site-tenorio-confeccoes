@@ -1,72 +1,78 @@
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
-import { Award, ShieldCheck, Heart, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Award, ShieldCheck, Heart, Sparkles } from 'lucide-react';
 
 export default function AboutPage() {
   return (
-    <div className="py-12 bg-slate-950 text-white min-h-screen space-y-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <div className="py-10 sm:py-14 bg-white text-[#0F172A] min-h-screen">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-14 sm:space-y-16">
         {/* Banner Header */}
-        <div className="bg-gradient-to-r from-[#283353] via-[#1c253d] to-[#161d30] border border-slate-800 rounded-3xl p-8 sm:p-16 shadow-2xl relative overflow-hidden">
-          <div className="max-w-3xl space-y-6 relative z-10">
-            <span className="text-xs font-bold uppercase tracking-widest text-blue-400 bg-blue-400/10 border border-blue-400/20 px-3.5 py-1 rounded-full">
+        <div className="bg-[#F4F5F7] border border-[#E5E7EB] rounded-[32px] p-8 sm:p-14 lg:p-16">
+          <div className="max-w-3xl space-y-5">
+            <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#283353]">
               INSTITUCIONAL
-            </span>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-extrabold text-white tracking-tight leading-tight">
-              Feito para transformar ideias em produtos.
+            </p>
+            <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-[#0F172A] tracking-tight leading-[1.1]">
+              Feito para transformar ideias em{' '}
+              <span className="underline decoration-[#FFC300] decoration-[6px] underline-offset-4">
+                produtos.
+              </span>
             </h1>
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
+            <p className="text-[#64748B] text-base sm:text-lg font-medium leading-relaxed">
               Na Tenório Confecções, unimos paixão por estamparia, rigor técnico e foco no atendimento humano para entregar produtos que destacam sua marca e celebram seus momentos.
             </p>
           </div>
         </div>
 
         {/* Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 space-y-4 shadow-xl">
-            <div className="p-3 bg-blue-500/10 text-blue-400 rounded-2xl w-fit">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-white border-2 border-[#EEEEEE] rounded-[24px] p-7 space-y-4 shadow-[0_10px_30px_-20px_rgba(40,51,83,0.16)]">
+            <div className="w-12 h-12 rounded-full bg-[#FFC300]/25 text-[#283353] flex items-center justify-center">
               <Award className="w-6 h-6" />
             </div>
-            <h3 className="text-xl font-bold text-white">Nossa Missão</h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <h3 className="text-xl font-extrabold text-[#0F172A]">Nossa Missão</h3>
+            <p className="text-sm text-[#64748B] font-medium leading-relaxed">
               Oferecer soluções completas de confecção e personalização com pontualidade, alto padrão de acabamento e preço justo.
             </p>
           </div>
 
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 space-y-4 shadow-xl">
-            <div className="p-3 bg-blue-500/10 text-blue-400 rounded-2xl w-fit">
+          <div className="bg-white border-2 border-[#EEEEEE] rounded-[24px] p-7 space-y-4 shadow-[0_10px_30px_-20px_rgba(40,51,83,0.16)]">
+            <div className="w-12 h-12 rounded-full bg-[#FFC300]/25 text-[#283353] flex items-center justify-center">
               <ShieldCheck className="w-6 h-6" />
             </div>
-            <h3 className="text-xl font-bold text-white">Compromisso com a Qualidade</h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <h3 className="text-xl font-extrabold text-[#0F172A]">
+              Compromisso com a Qualidade
+            </h3>
+            <p className="text-sm text-[#64748B] font-medium leading-relaxed">
               Utilizamos malhas penteadas 100% algodão, tecidos dry fit respiráveis e tintas de alta fixação que não desbotam.
             </p>
           </div>
 
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 space-y-4 shadow-xl">
-            <div className="p-3 bg-emerald-500/10 text-emerald-400 rounded-2xl w-fit">
+          <div className="bg-white border-2 border-[#EEEEEE] rounded-[24px] p-7 space-y-4 shadow-[0_10px_30px_-20px_rgba(40,51,83,0.16)]">
+            <div className="w-12 h-12 rounded-full bg-[#FFC300]/25 text-[#283353] flex items-center justify-center">
               <Heart className="w-6 h-6" />
             </div>
-            <h3 className="text-xl font-bold text-white">Atendimento Próximo</h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <h3 className="text-xl font-extrabold text-[#0F172A]">Atendimento Próximo</h3>
+            <p className="text-sm text-[#64748B] font-medium leading-relaxed">
               Acompanhamos seu pedido desde a conferência do arquivo até a postagem ou entrega presencial.
             </p>
           </div>
         </div>
 
         {/* CTA */}
-        <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-8 text-center space-y-4 max-w-2xl mx-auto shadow-inner">
-          <h3 className="text-2xl font-serif font-bold text-white">Pronto para começar seu projeto?</h3>
-          <p className="text-xs text-slate-300">
+        <div className="bg-[#FFC300] rounded-[28px] p-8 sm:p-10 text-center space-y-4 max-w-2xl mx-auto shadow-[0_20px_50px_-24px_rgba(40,51,83,0.25)]">
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+            Pronto para começar seu projeto?
+          </h3>
+          <p className="text-sm font-semibold text-[#0F172A]/80">
             Monte seu orçamento online em poucos cliques e fale com nossos especialistas no WhatsApp.
           </p>
           <Link
             href="/orcamento"
-            className="inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-400 text-slate-950 font-bold px-6 py-3 rounded-xl shadow-lg transition-all"
+            className="inline-flex items-center gap-2 bg-[#283353] hover:bg-[#1C253D] text-white font-extrabold px-7 py-3.5 rounded-xl shadow-md transition-all text-sm"
           >
-            <Sparkles className="w-4 h-4" />
-            <span>MONTAR MEU ORÇAMENTO</span>
+            <Sparkles className="w-4 h-4 text-[#FFC300]" />
+            <span>Montar Meu Orçamento</span>
           </Link>
         </div>
       </div>

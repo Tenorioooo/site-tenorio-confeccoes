@@ -156,18 +156,21 @@ export default function QuotePage() {
   };
 
   return (
-    <div className="py-12 bg-slate-950 text-white min-h-screen">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div className="py-10 sm:py-14 bg-white text-[#0F172A] min-h-screen">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
         {/* Banner Header */}
-        <div className="bg-gradient-to-r from-[#283353] to-[#1c253d] border border-slate-800 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
-          <div className="max-w-2xl space-y-4 relative z-10">
-            <span className="text-xs font-bold uppercase tracking-widest text-blue-400 bg-blue-400/10 border border-blue-400/20 px-3.5 py-1 rounded-full">
+        <div className="bg-[#F4F5F7] border border-[#E5E7EB] rounded-[28px] p-7 sm:p-12">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#283353]">
               MONTE SEU ORÇAMENTO
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-serif font-extrabold text-white tracking-tight">
-              Solicitação de Orçamento
+            </p>
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0F172A] tracking-tight">
+              Solicitação de{' '}
+              <span className="underline decoration-[#FFC300] decoration-[6px] underline-offset-4">
+                Orçamento
+              </span>
             </h1>
-            <p className="text-slate-300 text-base leading-relaxed">
+            <p className="text-[#64748B] text-base font-medium leading-relaxed">
               Revise os produtos adicionados, informe os dados de entrega e envie sua solicitação diretamente para o nosso atendimento no WhatsApp.
             </p>
           </div>
@@ -176,15 +179,15 @@ export default function QuotePage() {
         <form onSubmit={handleSubmitQuote} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Left Column: Items Breakdown */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div className="bg-[#F8F9FA] border border-[#E5E7EB] rounded-[28px] p-6 sm:p-8 space-y-6">
+              <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-4 flex-wrap gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 bg-blue-500/10 rounded-xl border border-blue-500/20 text-blue-400">
+                  <div className="p-2.5 bg-[#FFC300]/25 rounded-xl text-[#283353]">
                     <ShoppingBag className="w-5 h-5" />
                   </div>
                   <div>
-                    <h2 className="font-serif font-bold text-xl text-white">Produtos Selecionados</h2>
-                    <p className="text-xs text-slate-400">
+                    <h2 className="font-extrabold text-xl text-[#0F172A]">Produtos Selecionados</h2>
+                    <p className="text-xs font-medium text-[#64748B]">
                       {totalQuantity} {totalQuantity === 1 ? 'unidade no total' : 'unidades no total'}
                     </p>
                   </div>
@@ -192,7 +195,7 @@ export default function QuotePage() {
 
                 <Link
                   href="/produtos"
-                  className="text-xs font-bold text-blue-400 hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-extrabold text-[#283353] hover:underline inline-flex items-center gap-1"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Adicionar Mais Produtos</span>
@@ -201,17 +204,17 @@ export default function QuotePage() {
 
               {/* Items List */}
               {items.length === 0 ? (
-                <div className="py-12 text-center space-y-4">
-                  <p className="text-slate-400 text-sm">Seu orçamento ainda não possui produtos.</p>
-                  <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-4 max-w-md mx-auto text-left">
-                    <h4 className="font-bold text-white text-sm">Adição Rápida de Produto:</h4>
+                <div className="py-8 text-center space-y-4">
+                  <p className="text-[#64748B] text-sm font-medium">Seu orçamento ainda não possui produtos.</p>
+                  <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 space-y-4 max-w-md mx-auto text-left">
+                    <h4 className="font-extrabold text-[#0F172A] text-sm">Adição Rápida de Produto:</h4>
                     <div className="space-y-3 text-xs">
                       <div>
-                        <label className="text-slate-400 block mb-1">Produto:</label>
+                        <label className="text-[#64748B] font-bold block mb-1">Produto:</label>
                         <select
                           value={quickProduct}
                           onChange={(e) => setQuickProduct(e.target.value)}
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-white"
+                          className="w-full bg-[#F8F9FA] border border-[#E5E7EB] rounded-xl p-2.5 text-[#0F172A] font-medium"
                         >
                           <option value="Camiseta Personalizada 100% Algodão">Camiseta Personalizada 100% Algodão</option>
                           <option value="Camiseta Dry Fit Esportiva">Camiseta Dry Fit Esportiva</option>
@@ -224,21 +227,21 @@ export default function QuotePage() {
 
                       <div className="grid grid-cols-2 gap-2">
                         <div>
-                          <label className="text-slate-400 block mb-1">Estampa (Código):</label>
+                          <label className="text-[#64748B] font-bold block mb-1">Estampa (Código):</label>
                           <input
                             type="text"
                             value={quickPrintCode}
                             onChange={(e) => setQuickPrintCode(e.target.value.toUpperCase())}
-                            className="w-full bg-slate-900 border border-slate-800 rounded-xl p-2 text-white font-bold"
+                            className="w-full bg-[#F8F9FA] border border-[#E5E7EB] rounded-xl p-2.5 text-[#0F172A] font-bold"
                           />
                         </div>
                         <div>
-                          <label className="text-slate-400 block mb-1">Quantidade:</label>
+                          <label className="text-[#64748B] font-bold block mb-1">Quantidade:</label>
                           <input
                             type="number"
                             value={quickQty}
                             onChange={(e) => setQuickQty(Number(e.target.value))}
-                            className="w-full bg-slate-900 border border-slate-800 rounded-xl p-2 text-white font-bold"
+                            className="w-full bg-[#F8F9FA] border border-[#E5E7EB] rounded-xl p-2.5 text-[#0F172A] font-bold"
                           />
                         </div>
                       </div>
@@ -246,9 +249,9 @@ export default function QuotePage() {
                       <button
                         type="button"
                         onClick={handleAddQuickItem}
-                        className="w-full bg-blue-500 hover:bg-blue-400 text-slate-950 font-bold py-2.5 rounded-xl shadow transition-all"
+                        className="w-full bg-[#FFC300] hover:bg-[#EBB300] text-[#0F172A] font-extrabold py-3 rounded-xl shadow-xs transition-all"
                       >
-                        ADICIONAR ESTE PRODUTO
+                        Adicionar Este Produto
                       </button>
                     </div>
                   </div>
@@ -264,9 +267,9 @@ export default function QuotePage() {
                     return (
                       <div
                         key={item.id}
-                        className="bg-slate-950 border border-slate-800 rounded-2xl p-4 sm:p-5 flex gap-4 relative group"
+                        className="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5 flex gap-4 relative group"
                       >
-                        <div className="w-16 h-16 rounded-xl bg-slate-800 shrink-0 overflow-hidden relative border border-slate-700">
+                        <div className="w-16 h-16 rounded-xl bg-[#F4F5F7] shrink-0 overflow-hidden relative border border-[#E5E7EB]">
                           {item.productImage || item.printImage ? (
                             <Image
                               src={item.productImage || item.printImage || ''}
@@ -275,23 +278,23 @@ export default function QuotePage() {
                               className="object-cover"
                             />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center text-xs font-bold text-slate-500">
+                            <div className="w-full h-full flex items-center justify-center text-[10px] font-extrabold text-[#64748B]">
                               TENÓRIO
                             </div>
                           )}
                         </div>
 
                         <div className="flex-1 min-w-0 pr-6 space-y-1">
-                          <h4 className="font-bold text-white text-base">{item.productName}</h4>
+                          <h4 className="font-extrabold text-[#0F172A] text-base">{item.productName}</h4>
 
                           {item.printCode && (
-                            <p className="text-xs text-blue-400 font-semibold">
+                            <p className="text-xs text-[#283353] font-bold">
                               Estampa: {item.printCode} ({item.printName || 'Catálogo'})
                             </p>
                           )}
                           {item.hasCustomArt && (
                             <div className="space-y-1 py-1">
-                              <p className="text-xs text-emerald-400 font-semibold flex items-center gap-1">
+                              <p className="text-xs text-[#16A34A] font-bold flex items-center gap-1">
                                 <Sparkles className="w-3.5 h-3.5" />
                                 <span>Arte própria do cliente anexada</span>
                               </p>
@@ -300,9 +303,9 @@ export default function QuotePage() {
                                   {item.customArtFiles.map((f, fIdx) => (
                                     <div
                                       key={fIdx}
-                                      className="inline-flex items-center gap-1.5 bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-[11px] text-slate-300"
+                                      className="inline-flex items-center gap-1.5 bg-[#F8F9FA] border border-[#E5E7EB] rounded-lg px-2 py-1 text-[11px] text-[#334155]"
                                     >
-                                      <FileText className="w-3 h-3 text-emerald-400" />
+                                      <FileText className="w-3 h-3 text-[#16A34A]" />
                                       <span className="truncate max-w-[140px] font-medium">{f.name}</span>
                                     </div>
                                   ))}
@@ -312,41 +315,41 @@ export default function QuotePage() {
                           )}
 
                           {sizesStr && (
-                            <p className="text-xs text-slate-400">
-                              Tamanhos: <span className="text-slate-200 font-medium">{sizesStr}</span>
+                            <p className="text-xs text-[#64748B]">
+                              Tamanhos: <span className="text-[#0F172A] font-semibold">{sizesStr}</span>
                             </p>
                           )}
 
                           {item.customizationPositions && item.customizationPositions.length > 0 && (
-                            <p className="text-xs text-slate-400">
-                              Locais: <span className="text-slate-200 font-medium">{item.customizationPositions.join(', ')}</span>
+                            <p className="text-xs text-[#64748B]">
+                              Locais: <span className="text-[#0F172A] font-semibold">{item.customizationPositions.join(', ')}</span>
                             </p>
                           )}
 
                           <div className="flex items-center justify-between gap-3 pt-2">
-                            <div className="flex items-center bg-slate-900 border border-slate-800 rounded-lg">
+                            <div className="flex items-center bg-[#F8F9FA] border border-[#E5E7EB] rounded-lg">
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                                className="p-1 text-slate-400 hover:text-white"
+                                className="p-1.5 text-[#64748B] hover:text-[#0F172A]"
                               >
                                 <Minus className="w-3.5 h-3.5" />
                               </button>
-                              <span className="px-3 text-xs font-bold text-white">
+                              <span className="px-3 text-xs font-extrabold text-[#0F172A]">
                                 {item.quantity} un
                               </span>
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                                className="p-1 text-slate-400 hover:text-white"
+                                className="p-1.5 text-[#64748B] hover:text-[#0F172A]"
                               >
                                 <Plus className="w-3.5 h-3.5" />
                               </button>
                             </div>
                             {item.unitPrice && item.unitPrice > 0 ? (
                               <div className="text-right">
-                                <div className="text-[10px] text-slate-500">{formatCurrency(item.unitPrice)}/un</div>
-                                <div className="text-sm font-extrabold text-emerald-400">
+                                <div className="text-[10px] text-[#64748B]">{formatCurrency(item.unitPrice)}/un</div>
+                                <div className="text-sm font-extrabold text-[#16A34A]">
                                   {formatCurrency(item.totalPrice || item.unitPrice * item.quantity)}
                                 </div>
                               </div>
@@ -357,7 +360,7 @@ export default function QuotePage() {
                         <button
                           type="button"
                           onClick={() => removeItem(item.id)}
-                          className="absolute top-4 right-4 text-slate-500 hover:text-red-400 p-1"
+                          className="absolute top-4 right-4 text-[#94A3B8] hover:text-[#EF4444] p-1"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -370,10 +373,10 @@ export default function QuotePage() {
 
             {/* Financial Summary */}
             {estimatedTotalPrice > 0 && (
-              <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-3xl p-5 sm:p-6 shadow-xl space-y-3">
-                <div className="flex items-center gap-2 border-b border-emerald-500/20 pb-3">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <h3 className="font-bold text-emerald-300 text-sm">Resumo Financeiro Estimado</h3>
+              <div className="bg-[#ECFDF5] border border-[#A7F3D0] rounded-[24px] p-5 sm:p-6 space-y-3">
+                <div className="flex items-center gap-2 border-b border-[#A7F3D0] pb-3">
+                  <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
+                  <h3 className="font-extrabold text-[#166534] text-sm">Resumo Financeiro Estimado</h3>
                 </div>
                 <div className="space-y-2">
                   {items.map((item) => {
@@ -381,17 +384,17 @@ export default function QuotePage() {
                     if (!item.unitPrice || item.unitPrice === 0) return null;
                     return (
                       <div key={item.id} className="flex items-center justify-between text-xs">
-                        <span className="text-slate-400 truncate max-w-[60%]">{item.productName} ({item.quantity} un)</span>
-                        <span className="text-white font-bold">{formatCurrency(itemTotal)}</span>
+                        <span className="text-[#166534] font-medium truncate max-w-[60%]">{item.productName} ({item.quantity} un)</span>
+                        <span className="text-[#0F172A] font-extrabold">{formatCurrency(itemTotal)}</span>
                       </div>
                     );
                   })}
                 </div>
-                <div className="flex items-center justify-between pt-3 border-t border-emerald-500/20">
-                  <span className="text-sm font-bold text-emerald-300">TOTAL ESTIMADO:</span>
-                  <span className="text-xl font-extrabold text-emerald-400">{formatCurrency(estimatedTotalPrice)}</span>
+                <div className="flex items-center justify-between pt-3 border-t border-[#A7F3D0]">
+                  <span className="text-sm font-extrabold text-[#166534]">TOTAL ESTIMADO:</span>
+                  <span className="text-xl font-extrabold text-[#16A34A]">{formatCurrency(estimatedTotalPrice)}</span>
                 </div>
-                <p className="text-[10px] text-emerald-500/70">
+                <p className="text-[10px] text-[#15803D]">
                   * Estimativa baseada na tabela de preços por quantidade. Valores sujeitos a confirmação.
                 </p>
               </div>
@@ -400,78 +403,74 @@ export default function QuotePage() {
 
           {/* Right Column: Customer Details & Dispatch */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl sticky top-24">
-              <div className="border-b border-slate-800 pb-4">
-                <h3 className="font-serif font-bold text-xl text-white">Seus Dados para Contato</h3>
-                <p className="text-xs text-slate-400">Preencha as informações para encaminharmos a proposta.</p>
+            <div className="bg-[#F8F9FA] border border-[#E5E7EB] rounded-[28px] p-6 sm:p-8 space-y-6 sticky top-24">
+              <div className="border-b border-[#E5E7EB] pb-4">
+                <h3 className="font-extrabold text-xl text-[#0F172A]">Seus Dados para Contato</h3>
+                <p className="text-xs font-medium text-[#64748B]">Preencha as informações para encaminharmos a proposta.</p>
               </div>
 
               <div className="space-y-4 text-xs">
-                {/* Customer Name */}
                 <div className="space-y-1">
-                  <label className="text-slate-300 font-bold block">Nome Completo *</label>
+                  <label className="text-[#283353] font-extrabold block">Nome Completo *</label>
                   <div className="relative">
-                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                     <input
                       type="text"
                       required
                       placeholder="Ex: João da Silva"
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-3 text-white focus:border-blue-400 focus:outline-none"
+                      className="w-full bg-white border border-[#E5E7EB] rounded-xl pl-9 pr-3 py-3 text-sm text-[#0F172A] focus:border-[#283353] focus:outline-none"
                     />
                   </div>
                 </div>
 
-                {/* WhatsApp */}
                 <div className="space-y-1">
-                  <label className="text-slate-300 font-bold block">WhatsApp (DDD + Número) *</label>
+                  <label className="text-[#283353] font-extrabold block">WhatsApp (DDD + Número) *</label>
                   <div className="relative">
-                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                     <input
                       type="text"
                       required
                       placeholder="Ex: (18) 99179-5656"
                       value={whatsapp}
                       onChange={(e) => setWhatsapp(e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-3 text-white focus:border-blue-400 focus:outline-none"
+                      className="w-full bg-white border border-[#E5E7EB] rounded-xl pl-9 pr-3 py-3 text-sm text-[#0F172A] focus:border-[#283353] focus:outline-none"
                     />
                   </div>
                 </div>
 
-                {/* Email */}
                 <div className="space-y-1">
-                  <label className="text-slate-300 font-bold block">E-mail (opcional)</label>
+                  <label className="text-[#283353] font-extrabold block">E-mail (opcional)</label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                     <input
                       type="email"
                       placeholder="Ex: seuemail@exemplo.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-3 text-white focus:border-blue-400 focus:outline-none"
+                      className="w-full bg-white border border-[#E5E7EB] rounded-xl pl-9 pr-3 py-3 text-sm text-[#0F172A] focus:border-[#283353] focus:outline-none"
                     />
                   </div>
                 </div>
 
-                {/* City & State */}
                 <div className="grid grid-cols-3 gap-2">
                   <div className="col-span-2 space-y-1">
-                    <label className="text-slate-300 font-bold block">Cidade</label>
+                    <label className="text-[#283353] font-extrabold block">Cidade</label>
                     <input
                       type="text"
                       placeholder="Ex: Andradina"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-3 text-white focus:border-blue-400 focus:outline-none"
+                      className="w-full bg-white border border-[#E5E7EB] rounded-xl px-3 py-3 text-sm text-[#0F172A] focus:border-[#283353] focus:outline-none"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-slate-300 font-bold block">UF</label>
+                    <label className="text-[#283353] font-extrabold block">UF</label>
                     <select
                       value={state}
                       onChange={(e) => setState(e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white focus:border-blue-400 focus:outline-none"
+                      className="w-full bg-white border border-[#E5E7EB] rounded-xl p-3 text-sm text-[#0F172A] focus:border-[#283353] focus:outline-none"
                     >
                       <option value="PE">PE</option>
                       <option value="PB">PB</option>
@@ -487,53 +486,49 @@ export default function QuotePage() {
                   </div>
                 </div>
 
-                {/* Desired Date */}
                 <div className="space-y-1">
-                  <label className="text-slate-300 font-bold block">Quando você precisa receber o pedido?</label>
+                  <label className="text-[#283353] font-extrabold block">Quando você precisa receber o pedido?</label>
                   <div className="relative">
-                    <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+                    <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                     <input
                       type="date"
                       value={desiredDate}
                       onChange={(e) => setDesiredDate(e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-3 text-white focus:border-blue-400 focus:outline-none"
+                      className="w-full bg-white border border-[#E5E7EB] rounded-xl pl-9 pr-3 py-3 text-sm text-[#0F172A] focus:border-[#283353] focus:outline-none"
                     />
                   </div>
                 </div>
 
-                {/* Notes */}
                 <div className="space-y-1">
-                  <label className="text-slate-300 font-bold block">Detalhes & Observações Gerais</label>
+                  <label className="text-[#283353] font-extrabold block">Detalhes &amp; Observações Gerais</label>
                   <textarea
                     placeholder="Ex: Preciso das camisetas para um evento no dia 15/10. Gostaria de prazo de produção express."
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white placeholder-slate-500 focus:border-blue-400 focus:outline-none h-20 resize-none"
+                    className="w-full bg-white border border-[#E5E7EB] rounded-xl p-3 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:border-[#283353] focus:outline-none h-20 resize-none"
                   />
                 </div>
 
-                {/* Consent Checkbox */}
                 <label className="flex items-start gap-2 pt-2 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={consent}
                     onChange={(e) => setConsent(e.target.checked)}
-                    className="mt-0.5 rounded text-blue-500 focus:ring-blue-400"
+                    className="mt-0.5 rounded accent-[#283353]"
                   />
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-[11px] text-[#64748B] font-medium">
                     Autorizo o contato da Tenório Confecções para tratar deste orçamento e apresentar a proposta comercial.
                   </span>
                 </label>
               </div>
 
-              {/* Submit CTA */}
               <button
                 type="submit"
                 disabled={submitting || items.length === 0}
-                className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-extrabold py-4 rounded-xl shadow-xl shadow-emerald-500/20 text-sm transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-50"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white font-extrabold py-4 rounded-xl shadow-sm text-sm transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-50"
               >
                 <Sparkles className="w-5 h-5" />
-                <span>{submitting ? 'GERANDO ORÇAMENTO...' : 'ENVIAR ORÇAMENTO PELO WHATSAPP'}</span>
+                <span>{submitting ? 'Gerando Orçamento...' : 'Enviar Orçamento pelo WhatsApp'}</span>
               </button>
             </div>
           </div>
