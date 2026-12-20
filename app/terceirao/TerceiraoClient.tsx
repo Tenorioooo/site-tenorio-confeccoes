@@ -79,7 +79,7 @@ const FALLBACK_TESTIMONIALS: TerceiraoTestimonialItem[] = [
 const FAQS = [
   {
     q: 'Qual é a quantidade mínima de peças para pedido de Terceirão?',
-    a: 'A partir de 15 alunos já liberamos condições especiais de turma para camisetas, moletons e kits completos. Quanto maior o número de formandos aderindo, maior o desconto progressivo.',
+    a: 'Para a maioria dos produtos, o pedido mínimo é de apenas 1 unidade! Já para os combos que incluem canecas, o pedido mínimo é de 20 unidades. Quanto maior a quantidade da turma, melhores são as condições.',
   },
   {
     q: 'Cada aluno pode ter seu próprio nome e número nas peças?',
@@ -91,19 +91,19 @@ const FAQS = [
   },
   {
     q: 'Quais tecidos e técnicas de estamparia vocês utilizam?',
-    a: 'Trabalhamos com Algodão 100% Penteado 30.1, Dry-Fit Tech UV e Moletom 3 Cabos Flanelado 320g/m² (super encorpado e quentinho). Nas estampas, usamos DTF Têxtil Ultra HD, Silk Screen, Sublimação Total e Bordado.',
+    a: 'Trabalhamos com Algodão 100% Penteado 30.1, Dry-Fit Tech UV e Moletom 3 Cabos Flanelado 320g/m² (super encorpado e quentinho). Nas estampas, usamos DTF Têxtil Ultra HD, Silk Screen e Sublimação Total.',
   },
   {
     q: 'Todos os modelos de camiseta podem ser feitos no moletom também?',
-    a: 'Sim! Qualquer modelo do nosso catálogo de estampas — ou arte exclusiva criada para a sua turma — pode ser aplicado em camisetas, moletons canguru, jaquetas college, canecas e bandeirões.',
+    a: 'Sim! Qualquer modelo do nosso catálogo de estampas — ou arte exclusiva criada para a sua turma — pode ser aplicado em camisetas, moletons canguru, canecas e bandeirões.',
   },
   {
     q: 'Como fazemos para acertar os tamanhos de todo mundo da sala?',
-    a: 'Enviamos uma planilha prática junto com o nosso guia de medidas (do PP ao XGG e tamanhos especiais). Cada aluno mede uma peça que já gosta de usar e escolhe o tamanho com segurança.',
+    a: 'Nossos tamanhos vão do P ao GG com formas comuns, seguindo os padrões de medidas que vocês já estão acostumados no dia a dia. Também enviamos uma planilha prática com guia de medidas para a turma escolher com total segurança.',
   },
   {
     q: 'Quais são as formas de pagamento para comissões de formatura?',
-    a: 'Temos condições pensadas para facilitar a organização da turma: entrada para iniciar a produção e saldo programado até a entrega, com opções de PIX, transferência ou cartão de crédito.',
+    a: 'Trabalhamos exclusivamente com pagamento via PIX, com condições facilitadas para a turma: entrada para iniciar a produção e saldo programado até a entrega.',
   },
   {
     q: 'Qual é o prazo de produção e vocês entregam em todo o Brasil?',
