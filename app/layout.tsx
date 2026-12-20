@@ -1,11 +1,18 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { CartProvider } from '@/lib/cart';
 import { FavoritesProvider } from '@/lib/favorites';
 import { PublicLayout } from '@/components/PublicLayout';
 import { Toaster } from 'sonner';
 import { prisma } from '@/lib/db';
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  display: 'swap',
+});
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -150,7 +157,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   };
 
   return (
-    <html lang="pt-BR" className="h-full bg-slate-950 text-slate-100 antialiased">
+    <html lang="pt-BR" className={`${plusJakarta.className} h-full bg-white text-[#0F172A] antialiased`}>
       <head>
         <link rel="icon" href={faviconUrl} />
         <link rel="shortcut icon" href={faviconUrl} />
@@ -204,10 +211,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </Script>
         )}
       </head>
-      <body className="min-h-full flex flex-col justify-between selection:bg-blue-500 selection:text-slate-950">
+      <body className="min-h-full flex flex-col justify-between bg-white text-[#0F172A] selection:bg-[#FFC300] selection:text-[#0F172A]">
         <CartProvider>
           <FavoritesProvider>
-            <Toaster position="top-right" richColors theme="dark" />
+            <Toaster position="top-right" richColors />
             <PublicLayout>{children}</PublicLayout>
           </FavoritesProvider>
         </CartProvider>

@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { Star, CheckCircle2 } from 'lucide-react';
+import React, { useEffect, useState, useMemo } from 'react';
+import { Star, BadgeCheck, Heart } from 'lucide-react';
 
 interface TestimonialItem {
   id?: string;
@@ -39,7 +39,8 @@ const DEFAULT_TESTIMONIALS: TestimonialItem[] = [
 ];
 
 export function TestimonialsSection() {
-  const [testimonials, setTestimonials] = useState<TestimonialItem[]>(DEFAULT_TESTIMONIALS);
+  const [testimonials, setTestimonials] =
+    useState<TestimonialItem[]>(DEFAULT_TESTIMONIALS);
 
   useEffect(() => {
     async function loadTestimonials() {
@@ -61,72 +62,97 @@ export function TestimonialsSection() {
     loadTestimonials();
   }, []);
 
+  const avgRating = useMemo(() => {
+    if (testimonials.length === 0) return '5.0';
+    const sum = testimonials.reduce((acc, t) => acc + (t.rating || 5), 0);
+    return (sum / testimonials.length).toFixed(1);
+  }, [testimonials]);
+
   return (
-    <section className="py-20 bg-[#1c253d] text-white relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-16 sm:py-24 bg-white text-[#0F172A]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-400 bg-blue-400/10 border border-blue-400/20 px-3.5 py-1 rounded-full">
-            DEPOIMENTOS DE CLIENTES
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-white tracking-tight">
-            Quem produz com a Tenório Confecções, recomenda.
+        <div className="text-center max-w-2xl mx-auto mb-12 space-y-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#0F172A] tracking-tight leading-tight inline-flex items-center justify-center gap-3 flex-wrap">
+            <span>Nossas Avaliações</span>
+            <Heart className="w-8 h-8 text-[#EF4444] fill-[#EF4444]" />
           </h2>
-          <p className="text-slate-300 text-base">
-            A satisfação dos nossos clientes é o nosso maior selo de qualidade.
-          </p>
+
+          <div>
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFF6FF] text-[#2563EB] text-sm font-bold">
+              <Star className="w-4 h-4 fill-[#FFC300] text-[#FFC300]" />
+              <span>Avaliação {avgRating} de 5</span>
+            </span>
+          </div>
         </div>
 
         {/* Testimonials Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {testimonials.map((t, idx) => (
-            <div
-              key={t.id || idx}
-              className="bg-slate-900/90 border border-slate-800 rounded-3xl p-8 shadow-xl relative flex flex-col justify-between hover:border-blue-400/40 transition-all duration-300 group"
-            >
-              <div className="space-y-4">
-                {/* Quote Icon & Stars */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1 text-blue-400">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {testimonials.map((t, idx) => {
+            const initials = t.name
+              .split(' ')
+              .slice(0, 2)
+              .map((n) => n[0])
+              .join('')
+              .toUpperCase();
+
+            return (
+              <div
+                key={t.id || idx}
+                className="bg-[#FAFAFA] border border-[#EEEEEE] rounded-[22px] p-6 flex flex-col justify-between gap-4 hover:shadow-md transition-shadow duration-300"
+              >
+                <div className="space-y-3.5">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      {t.image ? (
+                        <img
+                          src={t.image}
+                          alt={t.name}
+                          className="w-11 h-11 rounded-full object-cover border border-[#E5E7EB] shrink-0"
+                        />
+                      ) : (
+                        <div className="w-11 h-11 rounded-full bg-[#283353] text-white font-bold text-sm flex items-center justify-center shrink-0">
+                          {initials}
+                        </div>
+                      )}
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <h4 className="text-sm font-bold text-[#0F172A] truncate">
+                            {t.name}
+                          </h4>
+                          <BadgeCheck className="w-4 h-4 text-[#2563EB] shrink-0" />
+                        </div>
+                        {t.city && (
+                          <p className="text-xs font-medium text-[#64748B] truncate">
+                            {t.city}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    {t.tag && (
+                      <span className="text-[10px] font-bold text-[#283353] bg-[#FFC300]/25 px-2.5 py-1 rounded-full uppercase shrink-0">
+                        {t.tag}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-0.5">
                     {[...Array(t.rating || 5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-blue-400 text-blue-400" />
+                      <Star
+                        key={i}
+                        className="w-4 h-4 fill-[#FFC300] text-[#FFC300]"
+                      />
                     ))}
                   </div>
-                  {t.tag && (
-                    <span className="text-[10px] font-bold text-blue-300 bg-blue-400/10 border border-blue-400/20 px-2.5 py-0.5 rounded-full uppercase">
-                      {t.tag}
-                    </span>
-                  )}
-                </div>
 
-                <p className="text-slate-200 text-sm italic leading-relaxed">
-                  &ldquo;{t.text}&rdquo;
-                </p>
-              </div>
-
-              <div className="pt-6 mt-6 border-t border-slate-800 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  {t.image ? (
-                    <img
-                      src={t.image}
-                      alt={t.name}
-                      className="w-10 h-10 rounded-full object-cover border border-slate-700 shrink-0"
-                    />
-                  ) : null}
-                  <div>
-                    <h4 className="font-bold text-white text-base group-hover:text-blue-300 transition-colors">
-                      {t.name}
-                    </h4>
-                    {t.city && <p className="text-xs text-slate-400">{t.city}</p>}
-                  </div>
-                </div>
-                <div className="flex items-center gap-1 text-emerald-400 text-xs font-semibold">
-                  <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>Verificado</span>
+                  <p className="text-sm text-[#334155] leading-relaxed font-medium">
+                    &ldquo;{t.text}&rdquo;
+                  </p>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

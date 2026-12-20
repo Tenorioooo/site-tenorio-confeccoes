@@ -139,81 +139,74 @@ export function CategoriesSection() {
       .then((data) => {
         if (data) setSettings(data);
       })
-      .catch(() => { });
+      .catch(() => {});
   }, []);
 
   return (
-    <section className="py-20 bg-slate-900/40 text-slate-100 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-16 sm:py-24 bg-white text-[#0F172A] relative">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-blue-400 bg-blue-400/10 border border-blue-400/20 px-3.5 py-1 rounded-full shadow-sm">
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14 space-y-3">
+          <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#283353]">
             EXPLORE O CATÁLOGO
-          </span>
-          <h2
-            className="text-3xl sm:text-4xl font-serif font-bold text-white tracking-tight"
-            style={{
-              textShadow: '0 2px 10px rgba(0,0,0,0.9), 0 4px 20px rgba(0,0,0,0.7)',
-            }}
-          >
-            Encontre o que você precisa
+          </p>
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#0F172A] tracking-tight leading-tight">
+            Encontre o que você <span className="text-[#FFC300]">precisa</span>
           </h2>
-          <p
-            className="text-slate-200 text-base font-medium max-w-2xl mx-auto"
-            style={{
-              textShadow: '0 1px 6px rgba(0,0,0,0.9), 0 2px 12px rgba(0,0,0,0.5)',
-            }}
-          >
+          <p className="text-[#64748B] text-base font-medium">
             Selecione a categoria desejada para visualizar opções de tecidos, moldes e estampas personalizáveis.
           </p>
         </div>
 
         {/* Categories Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5 sm:gap-5">
           {INITIAL_CATEGORIES.map((item) => {
             const currentImage = settings[item.key] || item.defaultImage;
-            const currentTag = settings[item.tagKey || ''] || settings[`tag_${item.key}`] || item.tag;
-            const currentDesc = settings[item.descKey || ''] || settings[`desc_${item.key}`] || item.description;
+            const currentTag =
+              settings[item.tagKey || ''] || settings[`tag_${item.key}`] || item.tag;
+            const currentDesc =
+              settings[item.descKey || ''] ||
+              settings[`desc_${item.key}`] ||
+              item.description;
 
             return (
               <div
                 key={item.id}
-                className="group bg-slate-950/80 border border-slate-800 hover:border-blue-400/50 rounded-xl sm:rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-300 flex flex-col justify-between"
+                className="group bg-white border-2 border-[#EEEEEE] hover:border-[#283353]/30 rounded-[22px] overflow-hidden shadow-[0_10px_30px_-20px_rgba(40,51,83,0.18)] hover:shadow-[0_18px_36px_-18px_rgba(40,51,83,0.22)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
               >
                 {/* Image Thumbnail */}
-                <div className="relative h-28 sm:h-44 w-full bg-slate-800 overflow-hidden">
+                <div className="relative h-28 sm:h-40 w-full bg-[#F4F5F7] overflow-hidden">
                   <Image
                     src={currentImage}
                     alt={item.name}
                     fill
                     unoptimized
-                    className="object-cover group-hover:scale-110 transition-transform duration-500 opacity-85 group-hover:opacity-100"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
                   {currentTag && (
-                    <span className="absolute top-2 sm:top-3 right-2 sm:right-3 bg-slate-950/85 backdrop-blur-md border border-slate-700 text-[9px] sm:text-[10px] font-bold text-blue-400 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full shadow-md">
+                    <span className="absolute top-2.5 right-2.5 bg-[#FFC300] text-[#0F172A] text-[9px] sm:text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-xs">
                       {currentTag}
                     </span>
                   )}
                 </div>
 
                 {/* Body Content */}
-                <div className="p-3 sm:p-5 flex-1 flex flex-col justify-between space-y-2 sm:space-y-3">
+                <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-3">
                   <div>
-                    <h3 className="font-bold text-xs sm:text-lg text-white group-hover:text-blue-400 transition-colors line-clamp-1">
+                    <h3 className="font-extrabold text-xs sm:text-base text-[#0F172A] group-hover:text-[#283353] transition-colors line-clamp-1">
                       {item.name}
                     </h3>
-                    <p className="text-[11px] sm:text-xs text-slate-400 leading-relaxed mt-0.5 sm:mt-1 line-clamp-2 hidden sm:block">
+                    <p className="text-[11px] sm:text-xs text-[#64748B] leading-relaxed mt-1 line-clamp-2 hidden sm:block">
                       {currentDesc}
                     </p>
                   </div>
 
                   <Link
                     href={item.href}
-                    className="w-full inline-flex items-center justify-between bg-slate-900 hover:bg-blue-500 text-slate-200 hover:text-slate-950 text-[10px] sm:text-xs font-bold py-2 sm:py-2.5 px-2.5 sm:px-3.5 rounded-lg sm:rounded-xl border border-slate-800 hover:border-blue-500 transition-all duration-200 active:scale-95"
+                    className="w-full inline-flex items-center justify-between bg-[#F4F5F7] hover:bg-[#283353] text-[#0F172A] hover:text-white text-[10px] sm:text-xs font-bold py-2 sm:py-2.5 px-3 rounded-xl transition-all duration-200 active:scale-95"
                   >
                     <span>Ver opções</span>
-                    <ArrowRight className="w-3 sm:w-3.5 h-3 sm:h-3.5 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-3 sm:w-3.5 h-3 sm:h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </Link>
                 </div>
               </div>

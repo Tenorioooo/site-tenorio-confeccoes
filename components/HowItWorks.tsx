@@ -1,87 +1,96 @@
 import React from 'react';
-import { Shirt, Image as ImageIcon, ShoppingCart, MessageSquare, ArrowRight, CheckCircle2 } from 'lucide-react';
+import {
+  Shirt,
+  Image as ImageIcon,
+  ShoppingCart,
+  MessageSquare,
+  CheckCircle2,
+} from 'lucide-react';
 
 export function HowItWorks() {
   const steps = [
     {
       number: '01',
       title: 'Escolha seu produto',
-      description: 'Navegue pelo catálogo e escolha entre camisetas, moletons, canecas, abadás, bandeiras e uniformes.',
+      description:
+        'Navegue pelo catálogo e escolha entre camisetas, moletons, canecas, abadás, bandeiras e uniformes.',
       icon: Shirt,
-      color: 'from-blue-500 to-indigo-600',
     },
     {
       number: '02',
       title: 'Estampa ou Arte Própria',
-      description: 'Selecione um dos nossos modelos exclusivos (código EST) ou faça o envio da sua própria arte/logomarca.',
+      description:
+        'Selecione um dos nossos modelos exclusivos ou envie a sua própria arte ou logomarca.',
       icon: ImageIcon,
-      color: 'from-blue-500 to-blue-600',
     },
     {
       number: '03',
       title: 'Monte seu orçamento',
-      description: 'Informe as quantidades, divisão de tamanhos (P, M, G...), locais de impressão e prazos desejados.',
+      description:
+        'Informe as quantidades, divisão de tamanhos (P ao GG), locais de impressão e prazos desejados.',
       icon: ShoppingCart,
-      color: 'from-emerald-500 to-teal-600',
     },
     {
       number: '04',
       title: 'Atendimento no WhatsApp',
-      description: 'Sua solicitação é gerada com um código único (ex: ORC-2026-000184) e encaminhada direto para nossa equipe.',
+      description:
+        'Sua solicitação é gerada com um código único e encaminhada direto para nossa equipe.',
       icon: MessageSquare,
-      color: 'from-purple-500 to-violet-600',
     },
   ];
 
   return (
-    <section id="como-funciona" className="py-20 bg-[#1c253d] text-white relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section
+      id="como-funciona"
+      className="py-16 sm:py-24 bg-[#F4F5F7] text-[#0F172A] relative"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-400 bg-blue-400/10 border border-blue-400/20 px-3.5 py-1 rounded-full">
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
+          <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#283353]">
             PASSO A PASSO SIMPLES
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-white tracking-tight">
-            Como Funciona Nosso Atendimento
+          </p>
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F172A] tracking-tight leading-tight">
+            Como Funciona Nosso{' '}
+            <span className="underline decoration-[#FFC300] decoration-[5px] underline-offset-4">
+              Atendimento
+            </span>
           </h2>
-          <p className="text-slate-300 text-base">
+          <p className="text-[#64748B] text-base font-medium">
             Desenvolvemos um processo rápido e prático para transformar sua ideia em produto final de alta qualidade.
           </p>
         </div>
 
         {/* Steps Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map((step, idx) => {
             const IconComp = step.icon;
 
             return (
               <div
                 key={step.number}
-                className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 relative group hover:border-blue-400/50 transition-all duration-300 shadow-xl flex flex-col justify-between"
+                className="bg-white border border-[#E5E7EB] hover:border-[#283353]/30 rounded-[24px] p-6 relative group transition-all duration-300 shadow-[0_12px_32px_-20px_rgba(40,51,83,0.18)] hover:-translate-y-1 flex flex-col justify-between"
               >
-                {/* Step Number Tag */}
                 <div className="flex items-center justify-between mb-6">
-                  <div
-                    className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${step.color} flex items-center justify-center text-white shadow-lg`}
-                  >
-                    <IconComp className="w-6 h-6" />
+                  <div className="w-12 h-12 rounded-2xl bg-[#283353] text-[#FFC300] flex items-center justify-center shadow-sm">
+                    <IconComp className="w-5 h-5" />
                   </div>
-                  <span className="font-serif font-black text-3xl text-slate-700 group-hover:text-blue-400 transition-colors">
+                  <span className="font-extrabold text-3xl text-[#E2E8F0] group-hover:text-[#FFC300] transition-colors">
                     {step.number}
                   </span>
                 </div>
 
                 <div className="space-y-2">
-                  <h3 className="font-bold text-lg text-white group-hover:text-blue-300 transition-colors">
+                  <h3 className="font-extrabold text-lg text-[#0F172A]">
                     {step.title}
                   </h3>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-sm text-[#64748B] font-medium leading-relaxed">
                     {step.description}
                   </p>
                 </div>
 
-                <div className="pt-6 mt-4 border-t border-slate-800/80 flex items-center gap-2 text-xs font-medium text-blue-400">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <div className="pt-5 mt-5 border-t border-[#F1F5F9] flex items-center gap-2 text-xs font-bold text-[#283353]">
+                  <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
                   <span>Etapa {idx + 1} de 4</span>
                 </div>
               </div>
@@ -90,8 +99,8 @@ export function HowItWorks() {
         </div>
 
         {/* Callout Banner */}
-        <div className="mt-16 text-center bg-slate-900/60 border border-slate-800 rounded-2xl p-6 max-w-2xl mx-auto shadow-inner">
-          <p className="text-lg sm:text-xl font-serif font-bold text-blue-300">
+        <div className="mt-12 text-center bg-white border border-[#E5E7EB] rounded-2xl p-6 max-w-2xl mx-auto shadow-xs">
+          <p className="text-base sm:text-lg font-extrabold text-[#283353]">
             &ldquo;Você escolhe. A gente personaliza. Nossa equipe cuida do resto.&rdquo;
           </p>
         </div>
