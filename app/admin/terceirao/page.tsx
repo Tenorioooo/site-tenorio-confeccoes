@@ -341,8 +341,8 @@ export default function AdminTerceiraoPage() {
   // Índice visual entre os itens ativos para mostrar se fica Imagem-Texto ou Texto-Imagem
   const visibleItemsBefore = activeItem
     ? items
-        .slice(0, activeIndex >= 0 ? activeIndex : 0)
-        .filter((i) => i.active !== false).length
+      .slice(0, activeIndex >= 0 ? activeIndex : 0)
+      .filter((i) => i.active !== false).length
     : 0;
   const isReversedPreview = visibleItemsBefore % 2 === 1;
 
@@ -425,11 +425,10 @@ export default function AdminTerceiraoPage() {
                 <div
                   key={item.id}
                   onClick={() => setActiveId(item.id)}
-                  className={`p-3 rounded-xl border cursor-pointer transition-all flex items-center gap-3 ${
-                    isSelected
+                  className={`p-3 rounded-xl border cursor-pointer transition-all flex items-center gap-3 ${isSelected
                       ? 'bg-slate-800/90 border-amber-500/60 shadow-md'
                       : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
-                  } ${isHidden ? 'opacity-55' : ''}`}
+                    } ${isHidden ? 'opacity-55' : ''}`}
                 >
                   <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-slate-900 border border-slate-700 shrink-0">
                     <Image
@@ -455,8 +454,8 @@ export default function AdminTerceiraoPage() {
                       {isHidden
                         ? 'Oculto no site'
                         : idx % 2 === 0
-                        ? 'Imagem esquerda • Texto direita'
-                        : 'Texto esquerda • Imagem direita'}
+                          ? 'Imagem esquerda • Texto direita'
+                          : 'Texto esquerda • Imagem direita'}
                     </p>
                   </div>
 
@@ -515,11 +514,10 @@ export default function AdminTerceiraoPage() {
                   onClick={() =>
                     updateActiveItem({ active: activeItem.active === false })
                   }
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
-                    activeItem.active === false
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${activeItem.active === false
                       ? 'bg-slate-800 text-slate-400 border-slate-700'
                       : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                  }`}
+                    }`}
                 >
                   {activeItem.active === false ? (
                     <>
